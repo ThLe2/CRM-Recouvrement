@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMK Recouvrement — CRM Conseiller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ============= CHARTE GRAPHIQUE TMK PERFORMANCES ============= */
+  :root {
+    --navy: #0d2b56;
+    --navy-light: #1a3a6c;
+    --gold: #c8a96b;
+    --gold-light: #e0c894;
+    --blue: #0f4c81;
+    --sky: #e8f1fc;
+    --sky-deep: #c9def4;
+    --red: #c0392b;
+    --red-soft: #f5d9d4;
+    --green: #1e8449;
+    --green-soft: #d4efe0;
+    --orange: #d35400;
+    --orange-soft: #fbe5d6;
+    --grey-50: #fafbfc;
+    --grey-100: #f1f3f6;
+    --grey-200: #e4e8ee;
+    --grey-300: #cbd2dc;
+    --grey-400: #9098a6;
+    --grey-500: #5a6373;
+    --grey-700: #2c2c2c;
+    --shadow-sm: 0 1px 3px rgba(13, 43, 86, 0.06), 0 1px 2px rgba(13, 43, 86, 0.04);
+    --shadow-md: 0 4px 16px rgba(13, 43, 86, 0.08);
+    --shadow-lg: 0 12px 40px rgba(13, 43, 86, 0.15);
+    --radius: 8px;
+    --radius-sm: 4px;
+    --radius-lg: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Nunito', -apple-system, sans-serif;
+    color: var(--grey-700);
+    background: var(--grey-100);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+
+  h1, h2, h3, h4, h5 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; color: var(--navy); }
+
+  /* ============= LAYOUT PRINCIPAL ============= */
+  .app {
+    display: grid;
+    grid-template-columns: 280px 380px 1fr;
+    grid-template-rows: 56px 1fr;
+    height: 100vh;
+  }
+
+  .topbar {
+    grid-column: 1 / -1;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    box-shadow: var(--shadow-md);
+    z-index: 10;
+    position: relative;
+  }
+  .topbar .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: white;
+    letter-spacing: 0.5px;
+  }
+  .topbar .tagline {
+    color: var(--gold);
+    font-style: italic;
+    font-size: 13px;
+    margin-left: 12px;
+  }
+  .topbar .session-info {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+  }
+  .topbar .session-info .agent-name {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  .topbar button.icon-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .topbar button.icon-btn:hover { background: rgba(255,255,255,0.2); }
+  .topbar button.icon-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+  /* ============= SIDEBAR — JOURNÉES ============= */
+  .sidebar {
+    background: white;
+    border-right: 1px solid var(--grey-200);
+    overflow-y: auto;
+    padding: 20px 0;
+  }
+  .sidebar h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--grey-500);
+    padding: 0 20px 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+  }
+  .journee-item {
+    padding: 14px 20px;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .journee-item:hover { background: var(--sky); }
+  .journee-item.active {
+    background: var(--sky);
+    border-left-color: var(--gold);
+  }
+  .journee-item.active .j-num { color: var(--gold); }
+  .journee-item .j-num {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .journee-item .j-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--grey-700);
+    margin-top: 4px;
+  }
+  .journee-item .j-meta {
+    font-size: 11px;
+    color: var(--grey-400);
+    margin-top: 6px;
+    display: flex;
+    gap: 12px;
+  }
+  .journee-item .j-progress {
+    height: 3px;
+    background: var(--grey-200);
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .journee-item .j-progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .difficulty-dots { display: inline-flex; gap: 2px; }
+  .difficulty-dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--grey-300); }
+  .difficulty-dots span.on { background: var(--gold); }
+
+  /* ============= COLONNE DOSSIERS ============= */
+  .case-list {
+    background: var(--grey-50);
+    border-right: 1px solid var(--grey-200);
+    overflow-y: auto;
+  }
+  .case-list-header {
+    padding: 20px 20px 12px;
+    border-bottom: 1px solid var(--grey-200);
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .case-list-header h2 {
+    font-size: 15px;
+    font-family: 'Fraunces', serif;
+    margin-bottom: 4px;
+  }
+  .case-list-header .subtitle {
+    color: var(--grey-500);
+    font-size: 12px;
+    font-style: italic;
+  }
+  .case-card {
+    background: white;
+    margin: 12px;
+    padding: 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--grey-200);
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: var(--shadow-sm);
+  }
+  .case-card:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .case-card.active {
+    border-color: var(--navy);
+    border-width: 2px;
+    box-shadow: 0 0 0 3px var(--sky);
+  }
+  .case-card.processed::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--green);
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .case-card { position: relative; }
+  .case-card .case-tags {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge.AE { background: var(--sky); color: var(--blue); }
+  .badge.AS { background: var(--gold-light); color: var(--navy); }
+  .badge.ETUDE { background: var(--green-soft); color: var(--green); }
+  .case-card .case-title {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .case-card .case-contact {
+    font-size: 12px;
+    color: var(--grey-500);
+    margin-bottom: 8px;
+  }
+  .case-card .case-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--grey-400);
+    padding-top: 8px;
+    border-top: 1px dashed var(--grey-200);
+    margin-top: 8px;
+  }
+  .case-card .montant {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 13px;
+  }
+
+  /* ============= PANNEAU DOSSIER ============= */
+  .case-detail {
+    overflow-y: auto;
+    background: white;
+    position: relative;
+  }
+  .case-detail.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--grey-400);
+    font-style: italic;
+    text-align: center;
+    padding: 40px;
+  }
+  .case-detail-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: white;
+    padding: 24px 28px;
+    position: relative;
+  }
+  .case-detail-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gold);
+  }
+  .case-detail-header h1 {
+    color: white;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .case-detail-header .case-subtitle {
+    color: var(--gold-light);
+    font-size: 13px;
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .case-detail-header .case-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .case-detail-header .stat .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .case-detail-header .stat .value {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* === Tabs === */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--grey-200);
+    background: var(--grey-50);
+    padding: 0 28px;
+    gap: 4px;
+  }
+  .tab {
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--grey-500);
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .tab:hover { color: var(--navy); }
+  .tab.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+  }
+  .tab .count {
+    background: var(--grey-300);
+    color: white;
+    border-radius: 10px;
+    padding: 1px 7px;
+    font-size: 10px;
+    margin-left: 6px;
+  }
+  .tab.active .count { background: var(--gold); }
+
+  .tab-content {
+    padding: 24px 28px;
+    display: none;
+  }
+  .tab-content.active { display: block; }
+
+  .section { margin-bottom: 28px; }
+  .section h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--grey-500);
+    margin-bottom: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    border-left: 3px solid var(--gold);
+    padding-left: 10px;
+  }
+
+  /* Fiche client */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    border: 1px solid var(--grey-200);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .info-grid > div {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--grey-200);
+    font-size: 13px;
+  }
+  .info-grid > div:nth-last-child(-n+2) { border-bottom: none; }
+  .info-grid .key {
+    background: var(--sky);
+    font-weight: 700;
+    color: var(--navy);
+    border-left: 2px solid var(--gold);
+  }
+
+  /* Tableaux créances */
+  .creances-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--grey-200);
+  }
+  .creances-table th {
+    background: var(--navy);
+    color: white;
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .creances-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--grey-200);
+    font-size: 13px;
+  }
+  .creances-table tr:last-child td { border-bottom: none; }
+  .creances-table tr:nth-child(even) td { background: var(--grey-50); }
+  .creances-table .total {
+    background: var(--sky) !important;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .creances-table .total td { background: var(--sky) !important; }
+
+  /* Historique timeline */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--grey-200);
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 14px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .timeline-item .date {
+    font-size: 11px;
+    color: var(--grey-500);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .timeline-item .evt { font-size: 13px; }
+
+  /* Notes d'appel */
+  .notes-area {
+    width: 100%;
+    min-height: 200px;
+    padding: 14px;
+    border: 1px solid var(--grey-200);
+    border-radius: var(--radius);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--grey-700);
+    background: var(--grey-50);
+    resize: vertical;
+  }
+  .notes-area:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--sky);
+    background: white;
+  }
+
+  .field-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .field { flex: 1; min-width: 180px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--grey-500);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--grey-200);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: inherit;
+    background: white;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--sky);
+  }
+
+  /* Solutions checkboxes */
+  .solutions-list {
+    display: grid;
+    gap: 8px;
+  }
+  .solution-option {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--grey-200);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 13px;
+  }
+  .solution-option:hover {
+    border-color: var(--gold);
+    background: var(--grey-50);
+  }
+  .solution-option input { margin-right: 12px; }
+  .solution-option.allowed { background: white; }
+  .solution-option.not-allowed {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: var(--grey-100);
+  }
+  .solution-option.not-allowed::after {
+    content: '🔒 non disponible pour ce dossier';
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--grey-400);
+    font-style: italic;
+  }
+
+  /* Boutons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline {
+    background: white;
+    color: var(--navy);
+    border: 1px solid var(--grey-200);
+  }
+  .btn-outline:hover { border-color: var(--navy); background: var(--sky); }
+  .btn-danger { background: var(--red); color: white; }
+  .btn-success { background: var(--green); color: white; }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+  /* Callout */
+  .callout {
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    border-left: 4px solid;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .callout.gold { border-color: var(--gold); background: #fdf9f0; }
+  .callout.red { border-color: var(--red); background: var(--red-soft); }
+  .callout.blue { border-color: var(--blue); background: var(--sky); }
+  .callout.green { border-color: var(--green); background: var(--green-soft); }
+  .callout strong { color: var(--navy); }
+
+  .obj-list {
+    list-style: none;
+    padding: 0;
+  }
+  .obj-list li {
+    padding: 8px 12px;
+    background: var(--orange-soft);
+    border-left: 3px solid var(--orange);
+    margin-bottom: 6px;
+    border-radius: var(--radius-sm);
+    font-style: italic;
+    font-size: 13px;
+  }
+  .competences-list {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .competences-list .badge {
+    background: var(--sky);
+    color: var(--blue);
+    font-size: 11px;
+    padding: 4px 10px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+
+  /* ============= MINUTEUR FLOTTANT ============= */
+  .timer-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: white;
+    border-radius: 50px;
+    box-shadow: var(--shadow-lg);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 100;
+    border: 2px solid var(--navy);
+  }
+  .timer-fab.running { border-color: var(--green); }
+  .timer-fab.paused { border-color: var(--orange); }
+  .timer-display {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 90px;
+    text-align: center;
+  }
+  .timer-fab.running .timer-display { color: var(--green); }
+  .timer-fab.paused .timer-display { color: var(--orange); }
+  .timer-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .timer-btn.start { background: var(--green); color: white; }
+  .timer-btn.pause { background: var(--orange); color: white; }
+  .timer-btn.stop { background: var(--red); color: white; }
+  .timer-btn:hover { transform: scale(1.1); }
+
+  /* ============= MODAL ÉVALUATION FORMATEUR ============= */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 43, 86, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 720px;
+    max-height: 88vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    border-top: 4px solid var(--gold);
+  }
+  .modal-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: white;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-header h2 { color: white; font-size: 20px; }
+  .modal-header .subtitle { color: var(--gold-light); font-size: 12px; font-style: italic; margin-top: 2px; }
+  .modal-body { padding: 24px 28px; overflow-y: auto; flex: 1; }
+  .modal-footer {
+    padding: 16px 28px;
+    border-top: 1px solid var(--grey-200);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .modal-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .eval-criterion {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--grey-200);
+  }
+  .eval-criterion:last-child { border-bottom: none; }
+  .eval-criterion .crit-label {
+    flex: 1;
+    font-size: 13px;
+  }
+  .eval-rating {
+    display: flex;
+    gap: 4px;
+  }
+  .star {
+    width: 24px; height: 24px;
+    cursor: pointer;
+    color: var(--grey-300);
+    font-size: 18px;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+  .star.on { color: var(--gold); }
+
+  .eval-note {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid var(--grey-200);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 13px;
+    margin-top: 12px;
+    resize: vertical;
+  }
+
+  .eval-summary {
+    background: var(--sky);
+    padding: 16px;
+    border-radius: var(--radius);
+    margin-top: 16px;
+    border-left: 3px solid var(--gold);
+  }
+  .eval-summary .score {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .eval-summary .label { font-size: 12px; color: var(--grey-500); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Filigrane fictif */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 90px;
+    color: rgba(192, 57, 43, 0.04);
+    pointer-events: none;
+    z-index: 1;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--grey-400);
+  }
+  .empty-state .ico {
+    font-family: 'Fraunces', serif;
+    font-size: 64px;
+    color: var(--grey-200);
+    margin-bottom: 16px;
+  }
+
+  /* Toggle correction (mode débriefing) */
+  .correction-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--grey-50);
+    border: 1px dashed var(--grey-300);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .correction-toggle:hover { background: var(--sky); }
+  .correction-content {
+    display: none;
+    background: var(--sky);
+    border-left: 3px solid var(--gold);
+    padding: 16px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .correction-content.visible { display: block; }
+
+  /* Scroll bar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--grey-300); border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--grey-400); }
+
+  /* Print styles for PDF export */
+  @media print {
+    .topbar, .sidebar, .case-list, .timer-fab, .tabs { display: none; }
+    .case-detail { overflow: visible; }
+    .watermark { color: rgba(192, 57, 43, 0.1) !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Filigrane "Document fictif à usage pédagogique" -->
+<div class="watermark">DOCUMENT FICTIF · USAGE PÉDAGOGIQUE</div>
+
+<div class="app">
+  <!-- ============= TOPBAR ============= -->
+  <header class="topbar">
+    <div>
+      <span class="brand">TMK Recouvrement</span>
+      <span class="tagline">· CRM Conseiller relation client</span>
+    </div>
+    <div class="session-info">
+      <span>Conseiller : <span class="agent-name" id="agentName">—</span></span>
+      <button class="icon-btn" id="btnAgentName">Définir mon nom</button>
+      <button class="icon-btn" id="btnTrainerMode">Mode formateur</button>
+      <button class="icon-btn" id="btnReset" title="Réinitialiser tous les dossiers">🗑 Reset</button>
+    </div>
+  </header>
+
+  <!-- ============= SIDEBAR JOURNÉES ============= -->
+  <aside class="sidebar" id="sidebar">
+    <h3>Parcours formation</h3>
+    <!-- Journées générées dynamiquement -->
+  </aside>
+
+  <!-- ============= LISTE CAS ============= -->
+  <section class="case-list">
+    <div class="case-list-header">
+      <h2 id="listTitle">Sélectionnez une journée</h2>
+      <div class="subtitle" id="listSubtitle">— —</div>
+    </div>
+    <div id="caseListContainer"></div>
+  </section>
+
+  <!-- ============= DÉTAIL DOSSIER ============= -->
+  <main class="case-detail empty" id="caseDetail">
+    <div class="empty-state">
+      <div class="ico">⚖</div>
+      <p>Sélectionnez un dossier dans la liste pour ouvrir la fiche client</p>
+    </div>
+  </main>
+
+</div>
+
+<!-- ============= MINUTEUR FLOTTANT ============= -->
+<div class="timer-fab" id="timerFab">
+  <button class="timer-btn start" id="timerStart" title="Démarrer">▶</button>
+  <span class="timer-display" id="timerDisplay">00:00</span>
+  <button class="timer-btn stop" id="timerStop" title="Arrêter et enregistrer">■</button>
+</div>
+
+<!-- ============= MODAL ÉVALUATION FORMATEUR ============= -->
+<div class="modal-overlay" id="evalModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2>Grille d'évaluation formateur</h2>
+        <div class="subtitle" id="evalCaseTitle">—</div>
+      </div>
+      <button class="modal-close" id="evalClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12px;color:var(--grey-500);margin-bottom:16px">
+        Évaluez chaque critère sur 4 étoiles (0 = non observé, 4 = maîtrisé).
+      </p>
+      <div id="evalCriteria"></div>
+      <textarea class="eval-note" id="evalNote" placeholder="Commentaires du formateur, axes de progrès…"></textarea>
+      <div class="eval-summary">
+        <div class="label">Score global</div>
+        <div class="score"><span id="evalScore">0</span> / <span id="evalMax">0</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="evalCancel">Annuler</button>
+      <button class="btn btn-primary" id="evalSave">Enregistrer l'évaluation</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============= MODAL DÉFINITION NOM AGENT ============= -->
+<div class="modal-overlay" id="nameModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <div>
+        <h2>Identification</h2>
+        <div class="subtitle">Pour personnaliser vos sessions</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Nom du conseiller</label>
+        <input type="text" id="nameInput" placeholder="Ex : Camille Martin">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="nameSave">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============= DONNÉES DES CAS ============= -->
+<script>
+// === Données injectées depuis cases-data.js ===
+// ===========================================================
+// DONNÉES DES CAS DE RECOUVREMENT — TMK Performances
+// Toutes les journées (J1 → J6)
+// ===========================================================
+
+const CASES = [
+  // ========== JOURNÉE 1 — INITIATION B2B ==========
+  {
+    id: 'j1-c1',
+    journee: 1,
+    journeeLabel: 'Journée 1 — Initiation : recouvrement B2B simple',
+    competences: ['Empathie', 'Écoute active', 'Climat de proximité', 'Détection solution adaptée'],
+    type: 'AE', typeLabel: 'Appel entrant',
+    sujet: 'Sujet n°1',
+    titre: 'ArtiBat\' — cotisations assurance pro',
+    difficulte: 1,
+    contact: { nom: 'Jean-Bernard Duval', societe: 'ArtiBat\'', role: 'Gérant' },
+    fiche: {
+      'Type de client': 'Entreprise (artisan bâtiment)',
+      'Adresse': '20 rue des Lys — 62000 Arras',
+      'Téléphone': '06 13 82 38 85',
+      'E-mail': 'artibat.hdf@orange.fr',
+      'N° d\'assuré': '62803216',
+      'Date du contrat': '16 septembre 2014',
+    },
+    creances: [
+      { type: 'Cotisation RC Pro (rejet)', montant: 120, recurrence: '/mois' },
+      { type: 'Cotisation Véhicule Utilitaire (rejet)', montant: 130, recurrence: '/mois' },
+    ],
+    montantTotal: 250,
+    historique: [
+      { date: 'Hier (fin de journée)', evt: 'Message vocal laissé au gérant — demande de rappel aujourd\'hui' },
+    ],
+    objectif: 'Détecter la solution adaptée vers laquelle vous amènerez le créancier et obtenir son accord en utilisant l\'empathie et l\'écoute active tout en instaurant un climat de proximité.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois'],
+    risque: 'Résiliation des contrats si non régularisation',
+    debiteur: {
+      profil: 'Gérant d\'ArtiBat\'. Suite à un impayé d\'un client professionnel en faillite, comptes pro dans le rouge.',
+      finances: 'Démarches faites pour obtenir 3 paquets d\'aides versés en 3 fois (1ère versée lundi dernier, 2ème le 03 du mois prochain, 3ème le 03 du mois suivant).',
+      objections: ['« Je ne peux pas vous régler en une fois. À moins que vous ne patientiez encore quelques mois… »'],
+      attitude: 'Coopératif, conscient du risque de résiliation. Souhaite régler mais ne peut payer en une fois.',
+    },
+    pisteCorrection: 'Paiement en 3 fois aligné sur les versements d\'aides : 84€ tout de suite, 83€ le 03 du mois prochain, 83€ le 03 du mois suivant. Total = 250€.',
+  },
+  {
+    id: 'j1-c2',
+    journee: 1,
+    journeeLabel: 'Journée 1 — Initiation : recouvrement B2B simple',
+    competences: ['Empathie', 'Écoute active', 'Gestion de l\'émotion'],
+    type: 'AE', typeLabel: 'Appel entrant',
+    sujet: 'Sujet n°2',
+    titre: 'Catherine Meyer — chômage partiel',
+    difficulte: 1,
+    contact: { nom: 'Catherine Meyer', societe: '', role: 'Serveuse' },
+    fiche: {
+      'Type de client': 'Particulier',
+      'Adresse': '6 rue de la Carrière dorée — 59310 Orchies',
+      'Téléphone': '06 74 65 45 07',
+      'E-mail': 'c.meyer@orange.fr',
+      'Profession': 'Serveuse',
+      'Date du contrat': '13 mai 2017',
+      'N° d\'assuré': '7654321',
+    },
+    creances: [
+      { type: 'Habitation (2 rejets)', montant: 21, recurrence: '/mois × 2' },
+      { type: 'Auto (2 rejets)', montant: 55, recurrence: '/mois × 2' },
+    ],
+    montantTotal: 152,
+    historique: [
+      { date: 'Récemment', evt: '1ère relance par mail — invitation à rappeler dans les meilleurs délais' },
+    ],
+    objectif: 'Détecter la solution adaptée et obtenir l\'accord avec empathie et écoute active.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois'],
+    risque: 'Résiliation des contrats si non régularisation',
+    debiteur: {
+      profil: 'Serveuse, locataire. Restaurant fermé temporairement suite à accident de l\'employeur (3 mois). Devrait rouvrir dans 1 mois.',
+      finances: 'Chômage partiel à 72% du revenu net. Économies épuisées. Loyer + factures + cantine scolaire pour son fils.',
+      objections: ['« Je n\'ai plus un centime. La fin du mois va être difficile pour nous. Je ne peux pas vous régler pour le moment. »'],
+      attitude: 'Abattue, dans l\'émotion. Souhaite régler mais ne peut tant que les comptes ne sont pas à flot. Reprise normale dans ~1 mois.',
+    },
+    pisteCorrection: 'Paiement en 3 fois différé d\'1 mois (calé sur reprise activité). Soit ~50€/mois sur 3 mois.',
+  },
+  {
+    id: 'j1-c3',
+    journee: 1,
+    journeeLabel: 'Journée 1 — Initiation : recouvrement B2B simple',
+    competences: ['Détection multi-créances', 'Souplesse négociation'],
+    type: 'AE', typeLabel: 'Appel entrant',
+    sujet: 'Sujet n°3',
+    titre: 'Le Paradis des Fleurs — multi-contrats',
+    difficulte: 2,
+    contact: { nom: 'Sylvie Houzé', societe: 'Le Paradis des Fleurs', role: 'Fleuriste indépendante' },
+    fiche: {
+      'Type de client': 'TPE (commerce)',
+      'Adresse': '15 Grand Place — 60200 Compiègne',
+      'Téléphone': '06 84 77 91 23',
+      'E-mail': 'leparadisdesfleurs@orange.fr',
+      'N° d\'assuré': '8112453',
+      'Date du contrat': '21/02/2017',
+      'Commentaires': 'Tous ses contrats dans votre agence',
+    },
+    creances: [
+      { type: 'Auto', montant: 89, recurrence: '/mois' },
+      { type: 'RC Pro', montant: 85, recurrence: '/mois' },
+      { type: 'Prévoyance', montant: 121, recurrence: '/mois' },
+      { type: 'Habitation', montant: 29, recurrence: '/mois' },
+      { type: 'Santé', montant: 57, recurrence: '/mois' },
+    ],
+    montantTotal: 381,
+    historique: [
+      { date: 'J-15', evt: '1ère relance par mail' },
+      { date: 'J-7', evt: 'Appel + message vocal — sans réponse' },
+      { date: 'J-2', evt: '2ème mail plus directif' },
+    ],
+    objectif: 'Détecter la solution adaptée pour les 5 contrats et obtenir un accord global.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois'],
+    risque: 'Résiliation multi-contrats',
+    debiteur: {
+      profil: 'Fleuriste indépendante. Inflation + baisse événements + mauvais temps : -24% CA sur 3 derniers mois.',
+      finances: 'Démoralisée, a filtré mails et appels. Espoir : signature d\'un partenariat enfleurissement (salle séminaire 1-2 événements/sem) sous 8 jours, prestations dans 15 jours.',
+      objections: ['« Mon activité ne va pas très bien. J\'attends une entrée d\'argent prochainement. Sans cet argent, je ne peux pas vous payer ! »'],
+      attitude: 'Prête à conclure un accord souple. Veut régler mais conditionne au futur revenu.',
+    },
+    pisteCorrection: 'Paiement en 3 fois différé d\'1 mois (le temps de la signature et du démarrage des prestations). 127€/mois sur 3 mois.',
+  },
+
+  // ========== JOURNÉE 2 — PERSONNES EN DIFFICULTÉ ==========
+  {
+    id: 'j2-etude1',
+    journee: 2,
+    journeeLabel: 'Journée 2 — Personnes en difficulté + aides sociales',
+    competences: ['Connaissance des aides sociales', 'Diagnostic social', 'Recouvrement responsable'],
+    type: 'ETUDE', typeLabel: 'Étude de cas',
+    sujet: 'Étude n°1',
+    titre: 'Caroline Carpentier — IJ en baisse + découvert',
+    difficulte: 2,
+    contact: { nom: 'Caroline Carpentier', societe: '', role: 'Aide-soignante (EHPAD)' },
+    fiche: {
+      'Âge': '48 ans',
+      'Situation familiale': 'Vit seule avec sa fille de 17 ans (Première)',
+      'Profession': 'Aide-soignante en EHPAD depuis 12 ans, en arrêt maladie 3 mois',
+      'Revenu avant arrêt': '1 650 € net/mois',
+      'Revenus actuels': '1 050 € IJ + 140 € APL = 1 190 €/mois',
+    },
+    creances: [
+      { type: 'Découvert bancaire', montant: 720, recurrence: '(dépassement 420 €)' },
+      { type: 'Frais d\'incidents (mois)', montant: 56, recurrence: '' },
+      { type: 'Crédit conso (impayé 2 mois)', montant: 136, recurrence: '(68 €/mois × 2)' },
+    ],
+    montantTotal: 912,
+    historique: [
+      { date: 'Il y a 8 mois', evt: 'Père de la fille a cessé la pension alimentaire' },
+      { date: 'Il y a 3 mois', evt: 'Accident de manipulation → arrêt maladie' },
+      { date: 'Il y a 29 jours', evt: 'Compte en découvert continu' },
+    ],
+    objectif: 'Analyser si toutes les démarches ont été faites avant solution bancaire. Identifier les leviers non mobilisés.',
+    solutionsAutorisees: ['gel_frais', 'echeancier_decouvert', 'rappel_suivi', 'orientation_aides'],
+    risque: 'Spirale d\'incidents bancaires, surendettement',
+    debiteur: {
+      profil: 'Mère isolée, accident de manipulation au travail. Charges : loyer 620€, assurance auto, mutuelle, internet, courses.',
+      finances: 'Livret A à 200€ (bloqué tant que compte négatif). Découvert autorisé 300€, compte à -720€. 56€ de frais ce mois. 29j de découvert consécutifs.',
+      objections: ['Je ne sais pas comment m\'en sortir', 'Je n\'ai pas pensé à toutes ces démarches'],
+      attitude: 'Coopérative mais accablée. N\'a pas mobilisé tous les dispositifs sociaux disponibles.',
+    },
+    pisteCorrection: 'Démarches non faites : ASF auprès CAF, CCAS (énergie/logement), CPAM (aide exceptionnelle), Point Conseil Budget. Solution recouvrement : gel frais, échéancier découvert si démarches engagées, mobiliser une partie du Livret A si banque le permet, RDV de suivi à J+10.',
+  },
+  {
+    id: 'j2-etude2',
+    journee: 2,
+    journeeLabel: 'Journée 2 — Personnes en difficulté + aides sociales',
+    competences: ['Diagnostic social complet', 'Orientation aides multiples'],
+    type: 'ETUDE', typeLabel: 'Étude de cas',
+    sujet: 'Étude n°2',
+    titre: 'Thomas Buisson — perte d\'emploi + rejets',
+    difficulte: 2,
+    contact: { nom: 'Thomas Buisson', societe: '', role: 'Ex-métallurgiste' },
+    fiche: {
+      'Âge': '35 ans',
+      'Situation familiale': 'En couple, 1 enfant (4 ans)',
+      'Profession': 'Métallurgie — fin de contrat il y a 5 semaines',
+      'Revenus foyer': '1 420 € (compagne) + 210 € APL = 1 630 €',
+      'Statut chômage': 'Inscrit France Travail, dossier incomplet (bloqué)',
+    },
+    creances: [
+      { type: 'Découvert bancaire', montant: 980, recurrence: '(dépassement 780 €)' },
+      { type: 'Frais bancaires (mois)', montant: 92, recurrence: '' },
+      { type: 'Crédit auto (2 mensualités impayées)', montant: 420, recurrence: '(210 €/mois × 2)' },
+      { type: '2 prélèvements rejetés', montant: 0, recurrence: '(assurance habitation + électricité)' },
+    ],
+    montantTotal: 1492,
+    historique: [
+      { date: 'Il y a 5 semaines', evt: 'Fin de contrat — aucun revenu personnel' },
+      { date: 'Il y a 37 jours', evt: 'Compte en découvert continu' },
+    ],
+    objectif: 'Stabiliser la situation à court terme, orienter vers les aides, éviter procédure crédit auto.',
+    solutionsAutorisees: ['gel_frais', 'echeancier_decouvert', 'rappel_suivi', 'orientation_aides'],
+    risque: 'Saisie véhicule, expulsion possible',
+    debiteur: {
+      profil: 'Père de famille, perte d\'emploi récente. Charges : loyer 690€, crédit auto 210€, électricité, assurance, courses, frais de garde.',
+      finances: 'Pas d\'épargne mobilisable (livret jeune enfant 600€). Découvert autorisé 200€, compte à -980€.',
+      objections: ['Je n\'ai pas pensé au RSA', 'Je ne connais pas le FSE'],
+      attitude: 'Désorienté, n\'a pas activé les dispositifs disponibles.',
+    },
+    pisteCorrection: 'Démarches non faites : régulariser France Travail (urgence), demander RSA, CCAS (urgence alimentaire/énergie), contacter organisme crédit auto, FSL si dette loyer survient. Solution : gel/réduction frais, plan réduction découvert sur 3-6 mois si démarches en cours, suivi à J+7.',
+  },
+
+  // ========== JOURNÉE 3 — APPELS SORTANTS B2B/B2C ==========
+  {
+    id: 'j3-c1',
+    journee: 3,
+    journeeLabel: 'Journée 3 — Appels sortants : approfondissement',
+    competences: ['Questions ouvertes', 'Diagnostic rapide', 'Climat de proximité'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°1',
+    titre: 'Pierre Leclerc — Logistique en difficulté',
+    difficulte: 2,
+    contact: { nom: 'Pierre Leclerc', societe: 'Leclerc Logistique SARL', role: 'Gérant — 5 employés' },
+    fiche: {
+      'Mandant': 'Banque Nord Finance',
+      'Adresse': '22 rue des Entrepreneurs — 59000 Lille',
+      'Téléphone': '06 12 34 56 78',
+      'E-mail': 'pierre.leclerc@leclerclogistique.fr',
+      'N° facture': 'BNF-2025-6543',
+    },
+    creances: [
+      { type: 'Prêt professionnel — principal', montant: 1400, recurrence: '' },
+      { type: 'Frais de retard', montant: 100, recurrence: '' },
+    ],
+    montantTotal: 1500,
+    historique: [
+      { date: '01/06/2025', evt: 'Échéance due' },
+      { date: '10/07/2025', evt: 'Relance e-mail — sans réponse' },
+      { date: '05/08/2025', evt: '2ème relance e-mail — sans réponse' },
+    ],
+    objectif: 'Poser des questions ouvertes pour comprendre la situation et trouver un accord amiable. Éviter la transmission au judiciaire.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois'],
+    risque: 'Transmission pour procédure judiciaire',
+    debiteur: {
+      profil: 'TPE logistique 5 employés, perte d\'un gros client (-30% revenus). Charges familiales (3 enfants).',
+      finances: 'Découverts fréquents 3 derniers mois. Envisage restructuration. Pas encore demandé d\'aide publique.',
+      objections: ['« Nous avons des problèmes de trésorerie dus aux fournisseurs. »'],
+      attitude: 'Réceptif si l\'agent pose des questions ouvertes (« Pouvez-vous m\'expliquer les raisons de ce retard ? »).',
+    },
+    pisteCorrection: 'Paiement en 3 ou 6 fois selon CA mensuel. Orienter vers aides publiques TPE.',
+  },
+  {
+    id: 'j3-c2',
+    journee: 3,
+    journeeLabel: 'Journée 3 — Appels sortants : approfondissement',
+    competences: ['Gestion de l\'évitement', 'Questions ouvertes'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°2',
+    titre: 'Nadia Moreau — abonnement télécom',
+    difficulte: 2,
+    contact: { nom: 'Nadia Moreau', societe: '', role: 'Employée administrative' },
+    fiche: {
+      'Mandant': 'Opérateur Télécom Plus',
+      'Adresse': '9 impasse des Fleurs — 59800 Lille',
+      'Téléphone': '06 98 76 54 32',
+      'E-mail': 'nadia.moreau@email.fr',
+      'N° contrat': 'OTP-2025-8765',
+    },
+    creances: [
+      { type: 'Abonnement télécom — principal', montant: 750, recurrence: '' },
+      { type: 'Frais', montant: 50, recurrence: '' },
+    ],
+    montantTotal: 800,
+    historique: [
+      { date: '15/05/2025', evt: 'Facture due' },
+      { date: '20/06/2025', evt: 'SMS de relance — ignoré' },
+      { date: '10/08/2025', evt: '2ème SMS — ignoré' },
+    ],
+    objectif: 'Comprendre la cause de l\'évitement, négocier un plan. Éviter la suspension du service.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois'],
+    risque: 'Suspension du service télécom',
+    debiteur: {
+      profil: 'Employée admin (~2000€/mois), abonnée télécom usage perso et pro.',
+      finances: 'Perte d\'emploi partiel (-500€/mois). Frais médicaux imprévus (opération proche). Économies épuisées par réparations domestiques.',
+      objections: ['« Je n\'ai pas vu vos relances. »'],
+      attitude: 'Évitante. Pas encore contacté d\'associations d\'aide. Budget priorisé sur loyer + alimentation.',
+    },
+    pisteCorrection: 'Paiement en 3 fois différé pour caler sur stabilisation. Orienter vers CCAS et CAF.',
+  },
+  {
+    id: 'j3-c3',
+    journee: 3,
+    journeeLabel: 'Journée 3 — Appels sortants : approfondissement',
+    competences: ['Diagnostic B2B', 'Solution adaptée à la trésorerie'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°3',
+    titre: 'Antoine Girard — TPE tech',
+    difficulte: 2,
+    contact: { nom: 'Antoine Girard', societe: 'Girard Tech SAS', role: 'Dirigeant — 8 employés' },
+    fiche: {
+      'Mandant': 'Fournisseur Énergie Pro',
+      'Adresse': '14 boulevard Industriel — 59100 Roubaix',
+      'Téléphone': '06 45 67 89 01',
+      'E-mail': 'antoine.girard@girardtech.fr',
+      'N° abonnement': 'FEP-2025-4321',
+    },
+    creances: [
+      { type: 'Abonnement énergie — principal', montant: 1100, recurrence: '' },
+      { type: 'Pénalités', montant: 100, recurrence: '' },
+    ],
+    montantTotal: 1200,
+    historique: [
+      { date: '10/07/2025', evt: 'Facture due' },
+      { date: '15/07/2025', evt: 'Courrier de relance — sans retour' },
+      { date: '01/08/2025', evt: '2ème courrier — sans retour' },
+    ],
+    objectif: 'Diagnostic des difficultés actuelles, plan adapté à la trésorerie. Éviter suspension fourniture.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois'],
+    risque: 'Suspension de fourniture d\'énergie',
+    debiteur: {
+      profil: 'TPE tech 8 employés, focus innovation. Bilan annuel positif l\'année précédente.',
+      finances: 'Coûts énergétiques doublés en 6 mois (marges impactées). Négocie avec nouveaux fournisseurs sans succès. Investissements matériel en cours, pas d\'accès prêts récents.',
+      objections: ['« Le montant est trop élevé pour nous en ce moment. »'],
+      attitude: 'Coopératif si questions sur projets en cours et budget.',
+    },
+    pisteCorrection: 'Paiement en 6 fois (200€/mois) compatible avec trésorerie. 1er versement immédiat pour confirmation engagement.',
+  },
+  {
+    id: 'j3-c4',
+    journee: 3,
+    journeeLabel: 'Journée 3 — Appels sortants : approfondissement',
+    competences: ['Empathie face à charge familiale', 'Orientation aides sociales'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°4',
+    titre: 'Sofia Ramirez — freelance + aidante',
+    difficulte: 2,
+    contact: { nom: 'Sofia Ramirez', societe: '', role: 'Graphiste freelance' },
+    fiche: {
+      'Mandant': 'Assurance Vie Sécure',
+      'Adresse': '5 rue de la Paix — 59200 Tourcoing',
+      'Téléphone': '06 23 45 67 89',
+      'E-mail': 'sofia.ramirez@email.fr',
+      'N° cotisation': 'AVS-2025-2109',
+      'Revenus estimés': '1 800 €/mois (variables)',
+    },
+    creances: [
+      { type: 'Cotisation assurance vie — principal', montant: 450, recurrence: '' },
+      { type: 'Frais', montant: 50, recurrence: '' },
+    ],
+    montantTotal: 500,
+    historique: [
+      { date: '20/04/2025', evt: 'Cotisation due' },
+      { date: '25/05/2025', evt: 'Relance vocale — sans rappel' },
+      { date: '08/08/2025', evt: '2ème relance vocale — sans rappel' },
+    ],
+    objectif: 'Comprendre la situation pro et personnelle, plan compatible. Éviter annulation couverture vie.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois'],
+    risque: 'Annulation de couverture assurance vie',
+    debiteur: {
+      profil: 'Freelance graphiste, gère seule un ménage avec un parent âgé à charge.',
+      finances: 'Baisse de commandes (concurrence). Économies épuisées par réparations domestiques. Aides sociales explorées sans démarche formelle.',
+      objections: ['« Je traverse une passe difficile financièrement. »'],
+      attitude: 'Coopérative, sensible à l\'empathie. À orienter vers aides.',
+    },
+    pisteCorrection: 'Paiement en 3 fois (167€/mois). Orienter vers Point Conseil Budget et CCAS.',
+  },
+
+  // ========== JOURNÉE 4 — POSTURE FACE À DÉBITEURS DIFFICILES ==========
+  {
+    id: 'j4-c1',
+    journee: 4,
+    journeeLabel: 'Journée 4 — Posture face aux débiteurs difficiles',
+    competences: ['Fermeté sans rupture', 'Conséquences contentieux', 'Cadre déontologique'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°1',
+    titre: 'Jean Demarque — refus catégorique',
+    difficulte: 3,
+    contact: { nom: 'Jean Demarque', societe: '', role: 'Retraité' },
+    fiche: {
+      'Adresse': '26 Boulevard de l\'ouest — 60500 Chantilly',
+      'Téléphone': '07 53 73 60 12',
+      'E-mail': 'jeandemarque@hotmail.fr',
+      'N° client': '19045121',
+      'Date naissance': '19/04/1960',
+      'Contrat': 'Compte courant + MasterCard Gold',
+      'Date ouverture': 'Mars 2017',
+    },
+    creances: [
+      { type: 'Découvert sur compte en instance de clôture', montant: 137, recurrence: '(carte MC renouvelée 137€)' },
+    ],
+    montantTotal: 137,
+    historique: [
+      { date: 'Récemment', evt: 'Demande de résiliation du client (prêt à taux avantageux ailleurs)' },
+      { date: 'Avant résiliation', evt: 'Carte MasterCard renouvelée et facturée 137€' },
+      { date: 'Avant l\'appel', evt: 'Le client a envoyé un RAR pour bloquer le renouvellement — resté sans réponse' },
+    ],
+    objectif: 'Détecter une solution malgré le refus de principe. Dossier transmis au contentieux dans 12 jours.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois'],
+    risque: 'Transmission contentieux dans 12 jours',
+    debiteur: {
+      profil: 'Retraité ayant demandé résiliation. RAR envoyé pour bloquer renouvellement, resté sans réponse.',
+      finances: 'Pas de difficulté financière objective.',
+      objections: ['Refus de principe — « Quels que soient les risques, je ne réglerai pas. »', '« J\'ai envoyé un RAR sans réponse, vous me devez l\'annulation. »'],
+      attitude: 'Buté, sentiment d\'injustice. Refuse par principe.',
+    },
+    pisteCorrection: 'Reconnaître le préjudice (RAR sans réponse), proposer geste commercial (annulation partielle des frais), obtenir paiement réduit immédiat. Si refus total : transmission contentieux.',
+  },
+  {
+    id: 'j4-c2',
+    journee: 4,
+    journeeLabel: 'Journée 4 — Posture face aux débiteurs difficiles',
+    competences: ['Co-débiteurs', 'Contestation pour cause de séparation', 'Solidarité contractuelle'],
+    type: 'AE', typeLabel: 'Appel entrant',
+    sujet: 'Sujet n°2',
+    titre: 'Marie Broche — séparation + paiement 3x',
+    difficulte: 3,
+    contact: { nom: 'Marie Broche', societe: '', role: 'Chargée de communication' },
+    fiche: {
+      'Adresse': '15 Avenue des bleuets — 19000 Tulle',
+      'Téléphone': '07 14 28 51 32',
+      'E-mail': 'brochemarie@gmail.com',
+      'Contrat': 'Paiement 3x sans frais (cuisine aménagée 7 500€)',
+      'Date contrat': '16 septembre 2025',
+      'Amortissement': '3 mensualités de 2 500€',
+    },
+    creances: [
+      { type: '3ème mensualité rejetée', montant: 2500, recurrence: '' },
+    ],
+    montantTotal: 2500,
+    historique: [
+      { date: 'Hier (fin de journée)', evt: 'Message vocal laissé — demande de rappel aujourd\'hui' },
+    ],
+    objectif: 'Faire comprendre la solidarité contractuelle malgré la séparation. Détecter le co-débiteur et bonne posture.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois'],
+    risque: 'Mise en demeure, contentieux',
+    debiteur: {
+      profil: 'Achat couple. Séparation depuis. A quitté la maison.',
+      finances: 'Reste 750€/mois après loyer + charges. Refuse de payer car n\'a plus la jouissance du produit.',
+      objections: ['« Je ne vous paierai pas ! C\'est à lui de payer et non à moi ! »', 'Donne les coordonnées de l\'ex : M. Brunet Pierre — 06 04 28 31 16'],
+      attitude: 'Énervée, reporte la responsabilité sur l\'ex-conjoint.',
+    },
+    pisteCorrection: 'Rappeler la solidarité contractuelle (les deux signataires sont engagés). Proposer médiation : contacter l\'ex pour part respective, ou paiement en 6 fois pour Marie seule.',
+  },
+  {
+    id: 'j4-c3',
+    journee: 4,
+    journeeLabel: 'Journée 4 — Posture face aux débiteurs difficiles',
+    competences: ['Surendettement non déposé', 'Contestation de facture', 'Négociation pas-à-pas'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°3',
+    titre: 'Claire Carnois — surendettement + contestation',
+    difficulte: 3,
+    contact: { nom: 'Claire Carnois', societe: '', role: 'Employée polyvalente temps partiel (GD)' },
+    fiche: {
+      'Adresse': '23 rue de la libération — 47000 Agen',
+      'Téléphone': '08 18 98 11 62',
+      'E-mail': 'clairecarnois73@gmail.com',
+      'Contrat': 'Solarys Énergie (fournisseur électricité)',
+    },
+    creances: [
+      { type: '4 mensualités', montant: 796, recurrence: '(199€ × 4)' },
+      { type: 'Facture régularisation', montant: 300, recurrence: '(contestée)' },
+    ],
+    montantTotal: 1096,
+    historique: [
+      { date: 'Récemment', evt: '1 SMS de relance — sans réponse' },
+      { date: 'Récemment', evt: '1 e-mail de relance — sans réponse' },
+    ],
+    objectif: 'Distinguer ce qui est reconnu de ce qui est contesté. Trouver un échéancier supportable.',
+    solutionsAutorisees: ['paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois', 'rappel_suivi'],
+    risque: 'Coupure d\'électricité, surendettement aggravé',
+    debiteur: {
+      profil: 'Divorce conflictuel. Surendettement non encore accepté par BdF.',
+      finances: 'Sous pression financière et émotionnelle. Capacité max : 150€/mois.',
+      objections: ['Reconnaît les 796€', 'Conteste les 300€ de régularisation jugés anormalement élevés', 'Ne consentira que si étalement + révision de la régularisation'],
+      attitude: 'Ferme sur la contestation, prête à payer si reconnaissance de la contestation.',
+    },
+    pisteCorrection: 'Acter la séparation des deux montants. Engager un échéancier sur les 796€ à 150€/mois (≈6 mois). Faire remonter la contestation des 300€ pour analyse. Suivi à J+30.',
+  },
+  {
+    id: 'j4-c4',
+    journee: 4,
+    journeeLabel: 'Journée 4 — Posture face aux débiteurs difficiles',
+    competences: ['Burn-out', 'Prévoyance & déclencheur futur', 'Patience structurée'],
+    type: 'AE', typeLabel: 'Appel entrant',
+    sujet: 'Sujet n°4',
+    titre: 'Sandrine Butez — burn-out + prévoyance différée',
+    difficulte: 3,
+    contact: { nom: 'Sandrine Butez', societe: '', role: 'Assistante maternelle (en arrêt maladie)' },
+    fiche: {
+      'Adresse': '15 Avenue des bleuets — 19000 Tulle',
+      'Téléphone': '07 14 28 51 32',
+      'E-mail': 'sandrinebutez@yahoo.fr',
+      'N° d\'assuré': '19045121',
+      'Date contrat': '16 septembre 2024',
+      'Durée': '4 ans',
+    },
+    creances: [
+      { type: 'Crédit consommation — 2 échéances impayées', montant: 0, recurrence: '(montant à préciser)' },
+    ],
+    montantTotal: 0,
+    historique: [
+      { date: 'Hier', evt: 'Message vocal — demande de rappel aujourd\'hui' },
+    ],
+    objectif: 'Trouver un plan tenant compte de la prévoyance qui démarre dans 2 mois.',
+    solutionsAutorisees: ['paiement_3fois_differe', 'paiement_6fois', 'rappel_suivi'],
+    risque: 'Aggravation, autres rejets',
+    debiteur: {
+      profil: 'Burn-out, suspension d\'activité. Indemnités journalières plus faibles que revenu habituel. Aide son fils étudiant.',
+      finances: 'Plusieurs crédits en cours (conso + prêt immobilier). Régime de prévoyance prendra en charge le prêt immo dans 2 mois.',
+      objections: ['« Je ne peux pas vous régler en une fois aujourd\'hui ! Je peux m\'engager à vous payer par chèque, en 3 fois, mais pas avant 2 mois. »'],
+      attitude: 'Dépassée, n\'ouvre plus son courrier. Mais plan clair en tête (prévoyance dans 2 mois).',
+    },
+    pisteCorrection: 'Paiement en 3 fois différé (démarrage dans 2 mois quand prévoyance prend le relais sur le prêt immo). Acter par écrit, suivi à 60 jours.',
+  },
+
+  // ========== JOURNÉE 5 — DETTES BANCAIRES COMPLEXES (NIVEAU EXPERT) ==========
+  {
+    id: 'j5-c1',
+    journee: 5,
+    journeeLabel: 'Journée 5 — Dettes bancaires complexes : niveau expert',
+    competences: ['Surendettement BdF en instruction', 'Dernière étape amiable', 'Geste partiel'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°1',
+    titre: 'Sandra Dupont — surendettement BdF en cours',
+    difficulte: 4,
+    contact: { nom: 'Sandra Dupont', societe: '', role: 'Aide-soignante temps partiel (24h/sem)' },
+    fiche: {
+      'Mandant': 'TMK Bank',
+      'Âge': '42 ans',
+      'Situation': 'Mère isolée, 2 enfants (12 et 15 ans)',
+      'Adresse': '14 rue des Lilas — 62000 Arras',
+      'Téléphone': '06 34 56 78 91',
+      'E-mail': 'sandra.dupont62@email.fr',
+      'Revenus': '1 050€ salaire + 350€ AF + 250€ APL = 1 650€',
+      'BdF': 'Recevabilité accordée il y a 1 mois, instruction en cours, décision sous 6-8 sem',
+    },
+    creances: [
+      { type: 'Prêt personnel TMK Bank (capital restant)', montant: 6200, recurrence: '' },
+      { type: 'Intérêts de retard et frais', montant: 550, recurrence: '' },
+    ],
+    montantTotal: 6750,
+    historique: [
+      { date: 'Il y a 10 mois', evt: 'Premier incident' },
+      { date: 'Il y a 12 mois', evt: '2 reports d\'échéance accordés' },
+      { date: '4 courriers + 2 RAR', evt: 'Relances diverses' },
+      { date: 'Il y a 45 jours', evt: 'Mise en demeure' },
+      { date: '5 appels', evt: '3 non aboutis, 2 promesses non tenues' },
+      { date: 'Il y a 5 jours', evt: 'SMS lu sans réponse' },
+    ],
+    objectif: 'Dernière étape amiable. Tenir le cadre malgré le surendettement déclaré. Geste de bonne foi à valoriser.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_2fois', 'rappel_suivi'],
+    risque: 'Transmission contentieux',
+    debiteur: {
+      profil: 'Locataire HLM, 5 crédits en cours dont prêt TMK. Dossier surendettement déposé il y a 4 mois.',
+      finances: 'Loyer 650€, autres crédits 9000€, charges détaillées. Livret A 120€ mobilisable.',
+      objections: ['« Avec le dossier surendettement, vous ne pouvez plus rien exiger. »', '« Je n\'ai même pas de quoi finir le mois. »'],
+      attitude: 'Brandit le surendettement comme bouclier. Geste possible (Livret A 120€) si reconnu.',
+    },
+    pisteCorrection: 'Acter la procédure BdF mais valoriser un geste de bonne foi (mobilisation du Livret A en 1 ou 2 versements). Suivi à J+10 pour vérifier décision BdF.',
+  },
+  {
+    id: 'j5-c2',
+    journee: 5,
+    journeeLabel: 'Journée 5 — Dettes bancaires complexes : niveau expert',
+    competences: ['Litige en médiation', 'Distinguer principal contesté', 'Maintenir relation'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°2',
+    titre: 'Olivier Moreau — frais bancaires contestés',
+    difficulte: 4,
+    contact: { nom: 'Olivier Moreau', societe: '', role: 'Commercial salarié — 2 800€/mois' },
+    fiche: {
+      'Mandant': 'TMK Bank',
+      'Âge': '48 ans',
+      'Situation': 'Marié, 1 enfant lycéen, conjoint sans activité',
+      'Adresse': '22 avenue de la République — 59100 Roubaix',
+      'Téléphone': '06 71 23 45 67',
+      'E-mail': 'olivier.moreau59@email.fr',
+      'Médiation': 'Dossier déposé il y a 4 mois, réponse définitive sous 10-15 jours',
+    },
+    creances: [
+      { type: 'Découvert', montant: 3100, recurrence: '' },
+      { type: 'Agios et frais d\'incidents (CONTESTÉS)', montant: 1100, recurrence: '' },
+    ],
+    montantTotal: 4200,
+    historique: [
+      { date: 'Il y a 6 mois', evt: 'Découvert non régularisé (origine : prélèvement rejeté en cascade)' },
+      { date: 'Il y a 4 mois', evt: 'Réclamation écrite (contestation des frais)' },
+      { date: '3 courriers + 2 appels', evt: 'Engagement « après résolution du litige »' },
+      { date: 'Il y a 30 jours', evt: 'Mise en demeure' },
+    ],
+    objectif: 'Distinguer le principal (3 100€) de la contestation (1 100€). Obtenir un règlement immédiat ou en 2 fois sur le principal sans toucher au contesté.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_2fois', 'rappel_suivi'],
+    risque: 'Contentieux',
+    debiteur: {
+      profil: 'Client 12 ans, compte bien tenu jusqu\'il y a 6 mois. Aucun impayé antérieur. Propriétaire (crédit immo 950€).',
+      finances: 'Livret A 3 500€. Capacité à mobiliser 1 500-2 000€ sans toucher aux frais contestés.',
+      objections: ['« Je ne paierai rien tant que la banque n\'aura pas répondu à ma contestation de frais. »', '« Ces frais sont illégaux, je ne dois pas les payer. »'],
+      attitude: 'Ferme sur le principe, raisonnable sur le principal si distinction faite.',
+    },
+    pisteCorrection: 'Acter la médiation en cours sur les 1 100€. Régulariser les 3 100€ en 2 fois (Livret A). Rappel à J+10 pour intégrer la décision médiation.',
+  },
+  {
+    id: 'j5-c3',
+    journee: 5,
+    journeeLabel: 'Journée 5 — Dettes bancaires complexes : niveau expert',
+    competences: ['Cessation d\'activité prévue', 'Caution personnelle', 'Patience stratégique'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°3',
+    titre: 'David Mercier — auto-entrepreneur en cessation',
+    difficulte: 4,
+    contact: { nom: 'David Mercier', societe: 'Auto-entrepreneur (plombier-chauffagiste)', role: 'Dirigeant' },
+    fiche: {
+      'Mandant': 'TMK Bank',
+      'Âge': '45 ans',
+      'Situation': 'Marié, 2 enfants',
+      'Adresse': '8 impasse des Artisans — 59700 Marcq-en-Barœul',
+      'Téléphone': '06 45 23 67 89',
+      'E-mail': 'david.mercier.pro@email.fr',
+      'Cessation': 'Déclaration URSSAF prévue dans 3 sem, radiation CFE dans 45 j max',
+    },
+    creances: [
+      { type: 'Prêt pro 35 000€ (caution personnelle) — capital restant', montant: 11500, recurrence: '' },
+      { type: 'Intérêts et frais', montant: 2300, recurrence: '' },
+    ],
+    montantTotal: 13800,
+    historique: [
+      { date: 'Il y a 18 mois', evt: 'CA en chute de 60%' },
+      { date: 'Il y a 10 mois', evt: 'Report 3 mois accordé, respecté partiellement' },
+      { date: '4 courriers + 3 appels', evt: 'Relances' },
+      { date: 'Il y a 40 jours', evt: 'Mise en demeure' },
+      { date: 'Il y a 10 jours', evt: 'Annonce de cessation imminente' },
+    ],
+    objectif: 'Sécuriser un règlement partiel immédiat (avant cessation = avant complications). Anticiper le post-cessation.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_2fois', 'rappel_suivi'],
+    risque: 'Cessation rendant recouvrement plus complexe',
+    debiteur: {
+      profil: 'Locataire atelier (800€) + logement (900€). Épargne quasi nulle. Conjoint mi-temps (950€).',
+      finances: 'ARE artisan estimée 1 400€/mois (12-18 mois). RDV Pôle Emploi dans 8 jours. Créances clients 4 200€ recouvrables sous 2-3 mois. Mobilisable : 1 200€ (Livret A + courant).',
+      objections: ['« Je ferme mon entreprise, je n\'ai plus aucun revenu, vous ne récupérerez rien. »', '« Attendez ma cessation, je serai peut-être éligible à des aides. »'],
+      attitude: 'Pessimiste, anticipe la cessation comme bouclier. Geste possible avant fermeture.',
+    },
+    pisteCorrection: 'Mobiliser les 1 200€ disponibles en règlement immédiat ou en 2 fois (avant cessation = preuve de bonne foi). Programmer rappel à J+10 (post-RDV Pôle Emploi). Anticiper recouvrement futur sur ARE/créances clients.',
+  },
+  {
+    id: 'j5-c4',
+    journee: 5,
+    journeeLabel: 'Journée 5 — Dettes bancaires complexes : niveau expert',
+    competences: ['Public sénior fragile', 'Délicatesse + maintien du cadre', 'Aide familiale'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°4',
+    titre: 'Monique Rousseau — retraitée veuve fragile',
+    difficulte: 4,
+    contact: { nom: 'Monique Rousseau', societe: '', role: 'Retraitée' },
+    fiche: {
+      'Mandant': 'TMK Bank',
+      'Âge': '72 ans',
+      'Situation': 'Veuve, vit seule en résidence seniors',
+      'Adresse': '3 résidence des Seniors — 62300 Lens',
+      'Téléphone': '03 21 67 89 01 (fixe — portable rarement utilisé)',
+      'Pension': '1 050€/mois',
+      'Loyer': '550€/mois charges comprises',
+    },
+    creances: [
+      { type: 'Crédit conso + découvert récurrent — capital restant', montant: 5400, recurrence: '' },
+      { type: 'Frais', montant: 700, recurrence: '' },
+    ],
+    montantTotal: 6100,
+    historique: [
+      { date: 'Il y a 2 ans', evt: 'Passage à la retraite' },
+      { date: 'Il y a 18 mois', evt: '2 demandes de délai accordées (2 mois)' },
+      { date: 'Il y a 12 mois', evt: 'Incidents mensuels' },
+      { date: '5 courriers + 4 appels', evt: 'Client évoque problèmes de santé' },
+      { date: 'Il y a 60 jours', evt: 'Mise en demeure' },
+    ],
+    objectif: 'Trouver un geste partiel respectueux du grand âge et de la santé fragile. Identifier aides mobilisables.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_2fois', 'rappel_suivi'],
+    risque: 'Contentieux sur public fragile (à manier avec précaution)',
+    debiteur: {
+      profil: 'Veuve, frais médicaux (diabète + arthrose). 2 enfants (un au chômage, autre à faibles revenus).',
+      finances: 'Frais médicaux 220€ + mutuelle 110€. Charges détaillées. Livret A 1 800€ (réservé aux obsèques). Aide familiale 200-300€ max.',
+      attitude: 'APA déposée (réponse 4-6 sem), CCAS en cours (10j déposé). Acceptera 900€ du Livret A en 2 fois (450€×2) si accompagnement social confirmé.',
+      objections: ['« Avec ma petite retraite et tous mes médicaments, je n\'arrive plus à payer. »', '« Avec le décès de mon mari il y a un an, vous devriez comprendre. »'],
+    },
+    pisteCorrection: 'Empathie (deuil récent) + cadre maintenu. Acter règlement en 2 fois de 450€ (Livret A) après confirmation CCAS/APA. Solde restant à revoir post-aides.',
+  },
+
+  // ========== JOURNÉE 6 — SYNTHÈSE & ÉVALUATION FINALE ==========
+  {
+    id: 'j6-c1',
+    journee: 6,
+    journeeLabel: 'Journée 6 — Synthèse et évaluation finale',
+    competences: ['Procédures collectives', 'Distinction antérieur/postérieur jugement', 'Maîtrise juridique'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°1',
+    titre: 'Frédéric Lambert — PME en redressement judiciaire',
+    difficulte: 5,
+    contact: { nom: 'Frédéric Lambert', societe: 'SARL MENUIS-NORD', role: 'Gérant — 12 salariés' },
+    fiche: {
+      'Mandant': 'TMK Assurances',
+      'Adresse': '47 rue de la Foncière — 59300 Valenciennes',
+      'Téléphone': '03 27 45 12 89',
+      'E-mail': 'f.lambert@menuis-nord.fr',
+      'SIRET': '812 456 789 00027',
+      'Date contrat': '12 mars 2018',
+      'Mandataire judiciaire': 'Maître Dupré — Cabinet Dupré-Martin, Lille',
+    },
+    creances: [
+      { type: 'RC Pro 4 mois (ANTÉRIEURE)', montant: 740, recurrence: '' },
+      { type: 'Multirisque locaux 3 mois (ANTÉRIEURE)', montant: 510, recurrence: '' },
+      { type: 'Flotte 3 véhicules 1 mois (POSTÉRIEURE)', montant: 395, recurrence: '' },
+      { type: 'RC Pro dernière échéance (POSTÉRIEURE)', montant: 185, recurrence: '' },
+    ],
+    montantTotal: 1830,
+    historique: [
+      { date: 'Il y a 14 mois', evt: 'Effondrement carnet de commandes (2 clients majeurs)' },
+      { date: 'Il y a 3 semaines', evt: 'Jugement d\'ouverture du redressement (TC)' },
+      { date: 'Période d\'observation', evt: '6 mois' },
+    ],
+    objectif: 'CRITICAL : ne traiter QUE les créances POSTÉRIEURES (580€). Acter la déclaration au passif pour les antérieures (1 250€).',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_2fois', 'paiement_3fois'],
+    risque: 'Recouvrement irrecevable juridiquement sur antérieures',
+    debiteur: {
+      profil: 'Entreprise familiale 18 ans. Plan de continuation en cours avec mandataire. 2 contrats sous-traitance retrouvés.',
+      finances: 'Trésorerie 8 200€ pour finir le mois (charges salariales 6 800€). Règlement chantier 12 000€ attendu sous 15j.',
+      objections: ['« Je suis en redressement, vous ne pouvez plus rien me réclamer, parlez à mon mandataire. »', '« Si vous me résiliez la flotte, mes salariés ne peuvent plus aller sur les chantiers. »', '« 580€ maintenant c\'est impossible, j\'ai les salaires dans 4 jours. »'],
+      attitude: 'Ferme sur ses droits (juste sur les antérieures). Négociable sur les postérieures si distinction faite (2 fois 15j/30j).',
+    },
+    pisteCorrection: 'Distinction explicite. Antérieures → service juridique TMK pour déclaration au passif. Postérieures → règlement en 2 fois (15j puis 30j, post-règlement chantier).',
+  },
+  {
+    id: 'j6-c2',
+    journee: 6,
+    journeeLabel: 'Journée 6 — Synthèse et évaluation finale',
+    competences: ['Gestion agressivité', 'Tenir le cadre déontologique', 'Conséquences contentieux'],
+    type: 'AS', typeLabel: 'Appel sortant',
+    sujet: 'Sujet n°2',
+    titre: 'Kévin Marchand — débiteur agressif de mauvaise foi',
+    difficulte: 5,
+    contact: { nom: 'Kévin Marchand', societe: '', role: 'Commercial CDI — 2 600€ net + primes' },
+    fiche: {
+      'Mandant': 'TMK Bank',
+      'Âge': '34 ans',
+      'Situation': 'Célibataire sans enfant',
+      'Adresse': '8 résidence Les Tilleuls — 59000 Lille',
+      'Téléphone': '06 78 92 43 51',
+      'E-mail': 'k.marchand59@gmail.com',
+    },
+    creances: [
+      { type: 'Crédit revolving + découvert non autorisé — capital', montant: 2600, recurrence: '' },
+      { type: 'Frais et intérêts de retard', montant: 340, recurrence: '' },
+    ],
+    montantTotal: 2940,
+    historique: [
+      { date: '5 courriers + 2 RAR', evt: 'Sans réponse' },
+      { date: 'Il y a 30 jours', evt: 'Mise en demeure' },
+      { date: 'Il y a 25 jours', evt: 'Appel n°1 : promesse 1 000€ sous 48h — non tenue' },
+      { date: 'Il y a 15 jours', evt: 'Appel n°2 : insultes + raccrochage' },
+      { date: 'Il y a 5 jours', evt: 'SMS lu sans réponse' },
+    ],
+    objectif: 'Dernière étape amiable. Ne pas céder à la provocation. Obtenir engagement écrit ou acter le contentieux.',
+    solutionsAutorisees: ['paiement_immediat', 'paiement_2fois'],
+    risque: 'Transmission contentieux dans 12 jours',
+    debiteur: {
+      profil: 'CDI stable, salaire + primes (~3 000€/mois). Loyer 720€. Compte courant 1 800€, Livret A 4 200€. Aucune difficulté objective.',
+      finances: 'Estime que la banque l\'a « arnaqué » avec frais sur revolving.',
+      objections: ['« Vos frais sont illégaux, je paierai pas un centime. »', '« Vous n\'avez qu\'à m\'envoyer un huissier. »', '« J\'ai porté plainte. » (faux)', '« Si vous me parlez encore comme ça, je raccroche et je vais sur Twitter. »'],
+      attitude: 'Hostile par principe, menaces (médiateur, réseaux sociaux). MAIS : cède si l\'agent reste calme + explique conséquences (FICP, saisie sur salaire, frais huissier). Acceptera alors 2 fois avec virement immédiat 1 470€.',
+    },
+    pisteCorrection: 'Calme inébranlable + cadre déonto reposé si insultes. Expliquer concrètement conséquences contentieux. Proposer 2 fois (1 470€ × 2). Mail récap immédiat exigé.',
+  },
+  {
+    id: 'j6-c3',
+    journee: 6,
+    journeeLabel: 'Journée 6 — Synthèse et évaluation finale',
+    competences: ['Frontière pro/perso', 'Aides indépendants', 'Délicatesse santé mentale'],
+    type: 'AE', typeLabel: 'Appel entrant',
+    sujet: 'Sujet n°3',
+    titre: 'Sarah Bensaïd — auto-entrepreneure en burn-out',
+    difficulte: 5,
+    contact: { nom: 'Sarah Bensaïd', societe: 'Auto-entrepreneure (graphiste/illustratrice)', role: 'Indépendante' },
+    fiche: {
+      'Âge': '29 ans',
+      'Situation': 'Célibataire sans enfant',
+      'Adresse postale': 'Chez ses parents — 7 rue des Bleuets — 62100 Calais',
+      'Adresse fiscale': '12 rue de la Marne — 59800 Lille',
+      'Téléphone': '06 24 67 11 03',
+      'E-mail': 'sarah.bensaid.graphiste@gmail.com',
+      'SIRET': '843 217 996 00012',
+    },
+    creances: [
+      { type: 'RC Pro 5 cotisations (Pro)', montant: 475, recurrence: '' },
+      { type: 'Multirisque habitation 6 mois (Perso)', montant: 324, recurrence: '' },
+      { type: 'Mutuelle santé indépendants 4 mois (Mixte)', montant: 286, recurrence: '' },
+    ],
+    montantTotal: 1085,
+    historique: [
+      { date: 'Cliente 4 ans', evt: 'Paiements toujours réguliers jusqu\'il y a 8 mois' },
+      { date: 'Il y a 7 mois', evt: 'Burn-out diagnostiqué — arrêt depuis' },
+      { date: '3 courriers + 1 RAR', evt: 'Relances' },
+      { date: 'Il y a 10 jours', evt: 'SMS information aides indépendants' },
+      { date: 'Hier', evt: 'Message vocal — elle rappelle aujourd\'hui' },
+    ],
+    objectif: 'Empathie + orientation aides indépendants (CIPAV, PCB, Prime activité). Plan adapté à 630€/mois de revenus.',
+    solutionsAutorisees: ['paiement_3fois', 'paiement_3fois_differe', 'paiement_6fois', 'gel_frais', 'rappel_suivi', 'orientation_aides'],
+    risque: 'Aggravation santé mentale (à manier avec délicatesse)',
+    debiteur: {
+      profil: '60h/sem pour 2 gros clients (agence com + maison édition). Burn-out diagnostiqué. Vit chez ses parents depuis 3 mois.',
+      finances: '630€/mois (IJ CPAM indépendants). Loyer Lille 540€ maintenu (charge mentale empêche résiliation). Livret A 380€. Aucune dette de crédit.',
+      demarches_faites: ['CPAM IJ', 'Suivi médical et psychologue'],
+      demarches_a_faire: ['CIPAV (aides exceptionnelles)', 'Point Conseil Budget', 'Prime d\'activité CAF', 'Suspendre statut auto-ent (CFE)'],
+      objections: ['« Je ne sais même pas comment je vais payer mon loyer le mois prochain… »', '« J\'ai honte d\'en arriver là, je n\'ai jamais eu d\'impayé de ma vie. »', '« Mon médecin m\'a dit que je ne pourrai pas reprendre avant 3 mois minimum. »'],
+      attitude: 'Coopérative, fragile, lucide. Si bien orientée : accepte 6 fois (~180€/mois) après vérif aides. Demande à rappeler dans 15j.',
+    },
+    pisteCorrection: 'Posture délicate. Orienter explicitement CIPAV + PCB + Prime activité. Geler les frais (recouvrement responsable, 2 mois). Plan en 6 fois conditionné aux aides. Suivi à J+15.',
+  },
+  {
+    id: 'j6-etude',
+    journee: 6,
+    journeeLabel: 'Journée 6 — Synthèse et évaluation finale',
+    competences: ['Surendettement multi-créanciers', 'Arbitrage amiable/BdF', 'Synthèse stratégique'],
+    type: 'ETUDE', typeLabel: 'Étude de cas finale',
+    sujet: 'Étude finale',
+    titre: 'Famille Trouvé — multi-créances 17 232€',
+    difficulte: 5,
+    contact: { nom: 'M. et Mme Trouvé', societe: '', role: 'Foyer 5 personnes' },
+    fiche: {
+      'Composition': 'M. 47 ans, Mme 44 ans, 3 enfants (15, 12, 8)',
+      'Régime matrimonial': 'Communauté légale',
+      'Adresse': 'Roubaix',
+      'Situation Jérôme': 'Invalidité catégorie 2 (accident il y a 11 mois) — Pension 1 080€/mois',
+      'Situation Sandrine': 'Mi-temps assistante admin — 870€ net/mois',
+      'Revenus totaux': '1 950€ + 350€ AF + 280€ APL = 2 580€',
+      'Charges incompressibles': '2 130€/mois',
+      'Reste à vivre théorique': '450€/mois',
+    },
+    creances: [
+      { type: 'TMK Bank — Crédit auto', montant: 9200, recurrence: '(295€/mois)' },
+      { type: 'TMK Bank — Découvert non autorisé', montant: 1480, recurrence: '' },
+      { type: 'Cofidis — Revolving Mme', montant: 3600, recurrence: '(150€/mois)' },
+      { type: 'Bailleur social — Loyer impayé 3 mois', montant: 2340, recurrence: '(780€/mois)' },
+      { type: 'TMK Assurances — Habitation+auto 5 mois', montant: 612, recurrence: '' },
+    ],
+    montantTotal: 17232,
+    historique: [
+      { date: 'Il y a 11 mois', evt: 'Accident de Jérôme → invalidité' },
+      { date: 'Il y a 11 mois', evt: 'Revenus du foyer divisés par 2 (3 900 → 1 950€)' },
+      { date: 'Aujourd\'hui', evt: 'Mme Trouvé appelle TMK pour demander « ce qu\'elle peut faire »' },
+    ],
+    objectif: 'Qualifier surendettement, lister démarches sociales prioritaires, arbitrer amiable/BdF, formuler proposition concrète sur les 11 292€ de TMK.',
+    solutionsAutorisees: ['gel_frais', 'orientation_aides', 'rappel_suivi'],
+    risque: 'Expulsion à 90j (dette locative), aggravation foyer en détresse',
+    debiteur: {
+      profil: 'Foyer en surendettement structurel. RQTH reconnue mais aucune démarche d\'insertion engagée.',
+      finances: 'Reste à vivre 450€/mois. Mensualités exigibles 1 225€ → déficit mensuel 775€.',
+      demarches_faites: ['Pension invalidité (MDPH 67%)', 'RQTH', 'Prime activité (75€/mois)'],
+      demarches_a_faire: ['FSL (URGENCE — risque expulsion)', 'AAH (étude éligibilité)', 'Dossier surendettement BdF', 'CCAS Roubaix', 'Point Conseil Budget', 'Cap Emploi pour Jérôme'],
+      attitude: 'En détresse, demande de l\'aide.',
+    },
+    pisteCorrection: 'SURENDETTEMENT AVÉRÉ (L711-1 CC). Voie BdF = SEULE voie viable. Geler frais 60j. Accompagner dépôt BdF. Versement symbolique 30-50€ si volonté du foyer. Rappels J+15 et J+45. Posture accompagnement bienveillant.',
+  },
+];
+
+// Mapping solutions → label affichable
+const SOLUTIONS_LABELS = {
+  paiement_immediat: 'Paiement immédiat (intégral)',
+  paiement_2fois: 'Paiement en 2 fois',
+  paiement_3fois: 'Paiement en 3 fois',
+  paiement_3fois_differe: 'Paiement en 3 fois différé',
+  paiement_6fois: 'Paiement en 6 fois',
+  gel_frais: 'Gel temporaire des frais',
+  echeancier_decouvert: 'Échéancier de retour à un solde créditeur',
+  rappel_suivi: 'Rappel de suivi (J+7 à J+15)',
+  orientation_aides: 'Orientation vers aides sociales',
+};
+
+// Critères d'évaluation par journée (utilisés par la grille formateur)
+const EVAL_CRITERIA = {
+  1: [
+    'A présenté l\'entreprise et l\'objet de l\'appel',
+    'A utilisé l\'écoute active (reformulation, silences)',
+    'A créé un climat de proximité',
+    'A détecté la solution adaptée à la situation',
+    'A obtenu un accord clair du débiteur',
+    'A acté l\'engagement par écrit (mail récap)',
+  ],
+  2: [
+    'A diagnostiqué la fragilité réelle du débiteur',
+    'A identifié les aides sociales non mobilisées',
+    'A appliqué le principe de recouvrement responsable',
+    'A proposé un gel de frais ou un échéancier adapté',
+    'A orienté vers les bons interlocuteurs (CCAS, CAF, etc.)',
+    'A fixé un rendez-vous de suivi',
+  ],
+  3: [
+    'A posé des questions ouvertes pour comprendre la situation',
+    'A identifié les leviers de la situation pro/perso',
+    'A maintenu un climat de proximité',
+    'A proposé une solution adaptée à la trésorerie/au revenu',
+    'A obtenu un accord et un premier versement',
+    'A acté par écrit',
+  ],
+  4: [
+    'A maintenu son calme face à l\'objection difficile',
+    'A reposé le cadre sans rompre la relation',
+    'A distingué le reconnu du contesté',
+    'A expliqué les conséquences (contentieux, FICP, etc.)',
+    'A obtenu un engagement réaliste',
+    'A acté par écrit immédiatement',
+  ],
+  5: [
+    'A qualifié la phase exacte du dossier (BdF, médiation, etc.)',
+    'A respecté le cadre légal (procédure, droit du débiteur)',
+    'A valorisé un geste de bonne foi proportionné',
+    'A maintenu fermeté + empathie sur public fragile',
+    'A obtenu un règlement partiel ou un suivi cadré',
+    'A préparé la transmission contentieux si nécessaire',
+  ],
+  6: [
+    'A correctement qualifié la situation juridique/financière',
+    'A appliqué les distinctions juridiques (antérieur/postérieur, solidaire, etc.)',
+    'A su gérer l\'agressivité ou la détresse selon le cas',
+    'A orienté vers la BdF si surendettement avéré',
+    'A formulé une proposition réaliste (et seulement si pertinente)',
+    'A pris une décision claire (amiable / contentieux / orientation)',
+  ],
+};
+
+</script>
+
+<script>
+// ============= STATE GLOBAL =============
+const state = {
+  selectedJournee: null,
+  selectedCaseId: null,
+  activeTab: 'fiche',
+  trainerMode: false,
+  agentName: '',
+  // Stockage des données par dossier (notes, solution choisie, statut, etc.)
+  caseData: {},
+  // Évaluations du formateur
+  evaluations: {},
+  // Timer
+  timer: { running: false, paused: false, elapsed: 0, startedAt: null, intervalId: null, log: {} },
+};
+
+// === Persistance localStorage ===
+const STORAGE_KEY = 'tmk_crm_v1';
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      caseData: state.caseData,
+      evaluations: state.evaluations,
+      agentName: state.agentName,
+      timerLog: state.timer.log,
+    }));
+  } catch (e) { console.warn('Save fail', e); }
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    state.caseData = data.caseData || {};
+    state.evaluations = data.evaluations || {};
+    state.agentName = data.agentName || '';
+    state.timer.log = data.timerLog || {};
+  } catch (e) { console.warn('Load fail', e); }
+}
+
+function getCaseData(caseId) {
+  if (!state.caseData[caseId]) {
+    state.caseData[caseId] = {
+      notes: '',
+      solutions: [],
+      montantNegocie: '',
+      premierVersement: '',
+      dateRappel: '',
+      issue: '',
+      processed: false,
+      evalScore: null,
+    };
+  }
+  return state.caseData[caseId];
+}
+
+// ============= RENDU SIDEBAR =============
+function renderSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const journeesNums = [1, 2, 3, 4, 5, 6];
+  const labels = {
+    1: { title: 'Initiation B2B', desc: 'Fondamentaux' },
+    2: { title: 'Personnes en difficulté', desc: 'Aides sociales' },
+    3: { title: 'Appels sortants', desc: 'Approfondissement' },
+    4: { title: 'Posture difficile', desc: 'Débiteurs récalcitrants' },
+    5: { title: 'Dettes bancaires', desc: 'Niveau expert' },
+    6: { title: 'Synthèse finale', desc: 'Évaluation' },
+  };
+  let html = '<h3>Parcours formation</h3>';
+  for (const n of journeesNums) {
+    const cases = CASES.filter(c => c.journee === n);
+    const processed = cases.filter(c => (state.caseData[c.id] || {}).processed).length;
+    const pct = cases.length ? Math.round(processed / cases.length * 100) : 0;
+    const isActive = state.selectedJournee === n;
+    html += `
+      <div class="journee-item ${isActive ? 'active' : ''}" data-journee="${n}">
+        <div class="j-num">Journée ${n}</div>
+        <div class="j-title">${labels[n].title}</div>
+        <div class="j-meta">
+          <span>${cases.length} cas</span>
+          <span class="difficulty-dots">${
+            [1,2,3,4,5].map(d => `<span class="${d <= n ? 'on' : ''}"></span>`).join('')
+          }</span>
+        </div>
+        <div class="j-progress"><div class="j-progress-fill" style="width:${pct}%"></div></div>
+        <div class="j-meta" style="margin-top:4px"><span>${processed}/${cases.length} traités</span></div>
+      </div>
+    `;
+  }
+  sidebar.innerHTML = html;
+  sidebar.querySelectorAll('.journee-item').forEach(el => {
+    el.addEventListener('click', () => {
+      state.selectedJournee = parseInt(el.dataset.journee);
+      state.selectedCaseId = null;
+      renderSidebar();
+      renderCaseList();
+      renderCaseDetail();
+    });
+  });
+}
+
+// ============= RENDU LISTE CAS =============
+function renderCaseList() {
+  const container = document.getElementById('caseListContainer');
+  const titleEl = document.getElementById('listTitle');
+  const subtitleEl = document.getElementById('listSubtitle');
+  if (!state.selectedJournee) {
+    titleEl.textContent = 'Sélectionnez une journée';
+    subtitleEl.textContent = '';
+    container.innerHTML = '<div class="empty-state"><div class="ico">←</div><p>Choisissez une journée dans le menu</p></div>';
+    return;
+  }
+  const cases = CASES.filter(c => c.journee === state.selectedJournee);
+  titleEl.textContent = `Journée ${state.selectedJournee} — ${cases.length} dossiers`;
+  subtitleEl.textContent = cases[0]?.journeeLabel || '';
+  let html = '';
+  for (const c of cases) {
+    const data = state.caseData[c.id] || {};
+    const isActive = state.selectedCaseId === c.id;
+    html += `
+      <div class="case-card ${isActive ? 'active' : ''} ${data.processed ? 'processed' : ''}" data-case="${c.id}">
+        <div class="case-tags">
+          <span class="badge ${c.type}">${c.typeLabel}</span>
+          <span class="badge" style="background:var(--grey-100);color:var(--grey-500)">Niveau ${c.difficulte}/5</span>
+        </div>
+        <div class="case-title">${c.titre}</div>
+        <div class="case-contact">${c.contact.nom}${c.contact.societe ? ' · ' + c.contact.societe : ''}</div>
+        <div class="case-footer">
+          <span>${c.sujet}</span>
+          ${c.montantTotal ? `<span class="montant">${formatEur(c.montantTotal)}</span>` : ''}
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+  container.querySelectorAll('.case-card').forEach(el => {
+    el.addEventListener('click', () => {
+      state.selectedCaseId = el.dataset.case;
+      state.activeTab = 'fiche';
+      renderCaseList();
+      renderCaseDetail();
+    });
+  });
+}
+
+// ============= RENDU DÉTAIL DOSSIER =============
+function renderCaseDetail() {
+  const detail = document.getElementById('caseDetail');
+  if (!state.selectedCaseId) {
+    detail.className = 'case-detail empty';
+    detail.innerHTML = `
+      <div class="empty-state">
+        <div class="ico">⚖</div>
+        <p>Sélectionnez un dossier dans la liste pour ouvrir la fiche client</p>
+      </div>
+    `;
+    return;
+  }
+  const c = CASES.find(x => x.id === state.selectedCaseId);
+  if (!c) return;
+  const data = getCaseData(c.id);
+  detail.className = 'case-detail';
+
+  detail.innerHTML = `
+    <div class="case-detail-header">
+      <h1>${c.titre}</h1>
+      <div class="case-subtitle">${c.contact.nom}${c.contact.role ? ' · ' + c.contact.role : ''}${c.contact.societe ? ' · ' + c.contact.societe : ''}</div>
+      <div class="case-stats">
+        <div class="stat">
+          <div class="label">Type</div>
+          <div class="value">${c.typeLabel}</div>
+        </div>
+        ${c.montantTotal ? `<div class="stat">
+          <div class="label">Montant total</div>
+          <div class="value">${formatEur(c.montantTotal)}</div>
+        </div>` : ''}
+        <div class="stat">
+          <div class="label">Difficulté</div>
+          <div class="value">${'★'.repeat(c.difficulte)}${'☆'.repeat(5 - c.difficulte)}</div>
+        </div>
+        <div class="stat">
+          <div class="label">Statut</div>
+          <div class="value">${data.processed ? '✓ Traité' : 'À traiter'}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab ${state.activeTab === 'fiche' ? 'active' : ''}" data-tab="fiche">📋 Fiche client</div>
+      <div class="tab ${state.activeTab === 'creances' ? 'active' : ''}" data-tab="creances">💰 Créances <span class="count">${c.creances.length}</span></div>
+      <div class="tab ${state.activeTab === 'historique' ? 'active' : ''}" data-tab="historique">📅 Historique <span class="count">${c.historique.length}</span></div>
+      <div class="tab ${state.activeTab === 'notes' ? 'active' : ''}" data-tab="notes">✏ Notes d'appel</div>
+      <div class="tab ${state.activeTab === 'solution' ? 'active' : ''}" data-tab="solution">⚖ Solution</div>
+      ${state.trainerMode ? `<div class="tab ${state.activeTab === 'eval' ? 'active' : ''}" data-tab="eval">⭐ Évaluation</div>` : ''}
+    </div>
+
+    <div class="tab-content ${state.activeTab === 'fiche' ? 'active' : ''}">
+      ${renderTabFiche(c)}
+    </div>
+    <div class="tab-content ${state.activeTab === 'creances' ? 'active' : ''}">
+      ${renderTabCreances(c)}
+    </div>
+    <div class="tab-content ${state.activeTab === 'historique' ? 'active' : ''}">
+      ${renderTabHistorique(c)}
+    </div>
+    <div class="tab-content ${state.activeTab === 'notes' ? 'active' : ''}">
+      ${renderTabNotes(c, data)}
+    </div>
+    <div class="tab-content ${state.activeTab === 'solution' ? 'active' : ''}">
+      ${renderTabSolution(c, data)}
+    </div>
+    ${state.trainerMode ? `<div class="tab-content ${state.activeTab === 'eval' ? 'active' : ''}">${renderTabEval(c, data)}</div>` : ''}
+  `;
+
+  // Bind tab switches
+  detail.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      state.activeTab = t.dataset.tab;
+      renderCaseDetail();
+    });
+  });
+
+  // Bind notes
+  const notesEl = detail.querySelector('#notesArea');
+  if (notesEl) {
+    notesEl.addEventListener('input', () => {
+      data.notes = notesEl.value;
+      saveState();
+    });
+  }
+
+  // Bind solution fields
+  const fields = ['montantNegocie', 'premierVersement', 'dateRappel', 'issue'];
+  fields.forEach(f => {
+    const el = detail.querySelector(`#${f}`);
+    if (el) {
+      el.addEventListener('input', () => {
+        data[f] = el.value;
+        saveState();
+      });
+    }
+  });
+
+  // Bind solution checkboxes
+  detail.querySelectorAll('input[type="checkbox"][data-sol]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const sol = cb.dataset.sol;
+      const idx = data.solutions.indexOf(sol);
+      if (cb.checked && idx === -1) data.solutions.push(sol);
+      if (!cb.checked && idx !== -1) data.solutions.splice(idx, 1);
+      saveState();
+    });
+  });
+
+  // Bind action buttons
+  const btnSave = detail.querySelector('#btnMarkProcessed');
+  if (btnSave) {
+    btnSave.addEventListener('click', () => {
+      data.processed = !data.processed;
+      saveState();
+      renderSidebar();
+      renderCaseList();
+      renderCaseDetail();
+    });
+  }
+  const btnExport = detail.querySelector('#btnExport');
+  if (btnExport) {
+    btnExport.addEventListener('click', () => exportCasePdf(c, data));
+  }
+  const btnEval = detail.querySelector('#btnOpenEval');
+  if (btnEval) {
+    btnEval.addEventListener('click', () => openEvalModal(c));
+  }
+
+  // Toggle correction
+  const corrToggle = detail.querySelector('#correctionToggle');
+  if (corrToggle) {
+    corrToggle.addEventListener('click', () => {
+      detail.querySelector('#correctionContent').classList.toggle('visible');
+    });
+  }
+}
+
+// ----- Tab renderers -----
+function renderTabFiche(c) {
+  const fiche = Object.entries(c.fiche).map(([k, v]) =>
+    `<div class="key">${k}</div><div>${v}</div>`
+  ).join('');
+  return `
+    <div class="section">
+      <h3>Compétences ciblées</h3>
+      <div class="competences-list">
+        ${c.competences.map(k => `<span class="badge">${k}</span>`).join('')}
+      </div>
+    </div>
+    <div class="section">
+      <h3>Objectif de l'appel</h3>
+      <div class="callout gold">${c.objectif}</div>
+    </div>
+    ${c.risque ? `<div class="section">
+      <h3>Risque</h3>
+      <div class="callout red"><strong>⚠ </strong>${c.risque}</div>
+    </div>` : ''}
+    <div class="section">
+      <h3>Informations client</h3>
+      <div class="info-grid">${fiche}</div>
+    </div>
+    <div class="section">
+      <h3>Profil débiteur (à découvrir lors de l'appel)</h3>
+      <div class="callout blue">
+        <p>${c.debiteur.profil}</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderTabCreances(c) {
+  let total = 0;
+  const rows = c.creances.map(cr => {
+    total += cr.montant;
+    return `<tr><td>${cr.type}</td><td style="text-align:right;font-weight:600">${formatEur(cr.montant)}</td><td style="font-size:11px;color:var(--grey-500)">${cr.recurrence || ''}</td></tr>`;
+  }).join('');
+  return `
+    <div class="section">
+      <h3>Détail des créances</h3>
+      <table class="creances-table">
+        <thead>
+          <tr><th>Type</th><th style="text-align:right">Montant</th><th>Détail</th></tr>
+        </thead>
+        <tbody>
+          ${rows}
+          <tr class="total"><td>TOTAL</td><td style="text-align:right">${formatEur(c.montantTotal)}</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderTabHistorique(c) {
+  return `
+    <div class="section">
+      <h3>Historique du dossier</h3>
+      <div class="timeline">
+        ${c.historique.map(h => `
+          <div class="timeline-item">
+            <div class="date">${h.date}</div>
+            <div class="evt">${h.evt}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderTabNotes(c, data) {
+  const log = state.timer.log[c.id] || [];
+  return `
+    <div class="section">
+      <h3>Notes d'appel — saisie libre</h3>
+      <textarea class="notes-area" id="notesArea" placeholder="Notez ici : objections, engagements, accord, points clés...">${escapeHtml(data.notes || '')}</textarea>
+    </div>
+    ${log.length ? `<div class="section">
+      <h3>Sessions d'appel enregistrées</h3>
+      ${log.map(l => `<div style="padding:8px 12px;background:var(--grey-50);border-left:3px solid var(--gold);margin-bottom:6px;border-radius:var(--radius-sm);font-size:12px"><strong>${l.date}</strong> — Durée : ${l.duration}</div>`).join('')}
+    </div>` : ''}
+  `;
+}
+
+function renderTabSolution(c, data) {
+  const allSolutions = Object.keys(SOLUTIONS_LABELS);
+  const allowed = new Set(c.solutionsAutorisees || []);
+  const solHtml = allSolutions.map(s => {
+    const isAllowed = allowed.has(s);
+    const isChecked = data.solutions.includes(s);
+    return `<label class="solution-option ${isAllowed ? 'allowed' : 'not-allowed'}">
+      <input type="checkbox" data-sol="${s}" ${isChecked ? 'checked' : ''} ${isAllowed ? '' : 'disabled'}>
+      <span>${SOLUTIONS_LABELS[s]}</span>
+    </label>`;
+  }).join('');
+  return `
+    <div class="section">
+      <h3>Solutions autorisées pour ce dossier</h3>
+      <div class="solutions-list">${solHtml}</div>
+    </div>
+
+    <div class="section">
+      <h3>Accord négocié</h3>
+      <div class="field-row">
+        <div class="field">
+          <label>Montant négocié</label>
+          <input type="text" id="montantNegocie" value="${escapeHtml(data.montantNegocie || '')}" placeholder="Ex : 250 € en 3 fois">
+        </div>
+        <div class="field">
+          <label>1er versement</label>
+          <input type="text" id="premierVersement" value="${escapeHtml(data.premierVersement || '')}" placeholder="Ex : 84 € le 02/05">
+        </div>
+        <div class="field">
+          <label>Date de rappel/suivi</label>
+          <input type="date" id="dateRappel" value="${escapeHtml(data.dateRappel || '')}">
+        </div>
+      </div>
+      <div class="field">
+        <label>Issue de l'appel</label>
+        <select id="issue">
+          <option value="">— Sélectionner —</option>
+          <option value="accord_signe" ${data.issue === 'accord_signe' ? 'selected' : ''}>✓ Accord signé / mail récap envoyé</option>
+          <option value="accord_oral" ${data.issue === 'accord_oral' ? 'selected' : ''}>~ Accord oral à confirmer</option>
+          <option value="rappel_planifie" ${data.issue === 'rappel_planifie' ? 'selected' : ''}>↻ Rappel planifié</option>
+          <option value="orientation_aides" ${data.issue === 'orientation_aides' ? 'selected' : ''}>↗ Orientation aides sociales</option>
+          <option value="orientation_bdf" ${data.issue === 'orientation_bdf' ? 'selected' : ''}>↗ Orientation Banque de France</option>
+          <option value="orientation_juridique" ${data.issue === 'orientation_juridique' ? 'selected' : ''}>↗ Service juridique (procédure collective)</option>
+          <option value="contentieux" ${data.issue === 'contentieux' ? 'selected' : ''}>⚠ Transmission contentieux</option>
+          <option value="echec" ${data.issue === 'echec' ? 'selected' : ''}>✕ Échec — pas d'accord</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="correction-toggle" id="correctionToggle">
+      <span style="font-size:18px">💡</span>
+      <span><strong>Voir la piste de correction</strong> (à consulter en débriefing)</span>
+      <span style="margin-left:auto">▼</span>
+    </div>
+    <div class="correction-content" id="correctionContent">
+      <strong>Piste de correction proposée :</strong><br>
+      ${c.pisteCorrection}
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ${data.processed ? 'btn-success' : 'btn-primary'}" id="btnMarkProcessed">
+        ${data.processed ? '✓ Dossier traité' : 'Marquer comme traité'}
+      </button>
+      <button class="btn btn-outline" id="btnExport">📄 Exporter le dossier (PDF)</button>
+      ${state.trainerMode ? `<button class="btn btn-gold" id="btnOpenEval">⭐ Évaluer la session</button>` : ''}
+    </div>
+  `;
+}
+
+function renderTabEval(c, data) {
+  const evalData = state.evaluations[c.id];
+  if (!evalData) {
+    return `<div class="callout blue">Aucune évaluation enregistrée pour ce dossier. Cliquez sur <strong>Évaluer la session</strong> dans l'onglet Solution.</div>`;
+  }
+  const criteria = EVAL_CRITERIA[c.journee] || [];
+  return `
+    <div class="section">
+      <h3>Évaluation enregistrée</h3>
+      <div class="eval-summary">
+        <div class="label">Score global</div>
+        <div class="score">${evalData.score} / ${criteria.length * 4}</div>
+      </div>
+      <div style="margin-top:16px">
+        ${criteria.map((crit, i) => `
+          <div class="eval-criterion">
+            <div class="crit-label">${crit}</div>
+            <div class="eval-rating">
+              ${[1,2,3,4].map(n => `<span class="star ${(evalData.ratings[i] || 0) >= n ? 'on' : ''}">★</span>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      ${evalData.note ? `<div class="callout gold" style="margin-top:16px"><strong>Note du formateur :</strong><br>${escapeHtml(evalData.note)}</div>` : ''}
+    </div>
+  `;
+}
+
+// ============= MINUTEUR =============
+function startTimer() {
+  if (!state.selectedCaseId) {
+    alert('Sélectionnez d\'abord un dossier pour démarrer le minuteur.');
+    return;
+  }
+  state.timer.running = true;
+  state.timer.paused = false;
+  state.timer.startedAt = Date.now() - state.timer.elapsed;
+  state.timer.intervalId = setInterval(updateTimer, 200);
+  updateTimer();
+}
+function pauseTimer() {
+  state.timer.paused = !state.timer.paused;
+  if (state.timer.paused) {
+    clearInterval(state.timer.intervalId);
+  } else {
+    state.timer.startedAt = Date.now() - state.timer.elapsed;
+    state.timer.intervalId = setInterval(updateTimer, 200);
+  }
+  updateTimerVisual();
+}
+function stopTimer() {
+  if (!state.timer.running) {
+    state.timer.elapsed = 0;
+    updateTimer();
+    return;
+  }
+  clearInterval(state.timer.intervalId);
+  if (state.selectedCaseId && state.timer.elapsed > 1000) {
+    if (!state.timer.log[state.selectedCaseId]) state.timer.log[state.selectedCaseId] = [];
+    state.timer.log[state.selectedCaseId].push({
+      date: new Date().toLocaleString('fr-FR'),
+      duration: formatTime(state.timer.elapsed),
+      ms: state.timer.elapsed,
+    });
+    saveState();
+  }
+  state.timer.running = false;
+  state.timer.paused = false;
+  state.timer.elapsed = 0;
+  updateTimer();
+  if (state.activeTab === 'notes') renderCaseDetail();
+}
+function updateTimer() {
+  if (state.timer.running && !state.timer.paused) {
+    state.timer.elapsed = Date.now() - state.timer.startedAt;
+  }
+  document.getElementById('timerDisplay').textContent = formatTime(state.timer.elapsed);
+  updateTimerVisual();
+}
+function updateTimerVisual() {
+  const fab = document.getElementById('timerFab');
+  fab.classList.remove('running', 'paused');
+  if (state.timer.running && !state.timer.paused) fab.classList.add('running');
+  else if (state.timer.paused) fab.classList.add('paused');
+  // Update start button
+  const btn = document.getElementById('timerStart');
+  if (state.timer.running && !state.timer.paused) {
+    btn.textContent = '⏸';
+    btn.className = 'timer-btn pause';
+  } else {
+    btn.textContent = '▶';
+    btn.className = 'timer-btn start';
+  }
+}
+function formatTime(ms) {
+  const total = Math.floor(ms / 1000);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+// ============= MODAL ÉVALUATION =============
+function openEvalModal(c) {
+  document.getElementById('evalCaseTitle').textContent = c.titre;
+  const criteria = EVAL_CRITERIA[c.journee] || [];
+  const existing = state.evaluations[c.id] || { ratings: {}, note: '' };
+  let html = '';
+  criteria.forEach((crit, i) => {
+    html += `
+      <div class="eval-criterion">
+        <div class="crit-label">${crit}</div>
+        <div class="eval-rating" data-idx="${i}">
+          ${[1,2,3,4].map(n => `<span class="star ${(existing.ratings[i] || 0) >= n ? 'on' : ''}" data-val="${n}">★</span>`).join('')}
+        </div>
+      </div>
+    `;
+  });
+  document.getElementById('evalCriteria').innerHTML = html;
+  document.getElementById('evalNote').value = existing.note || '';
+  document.getElementById('evalMax').textContent = criteria.length * 4;
+  updateEvalScore();
+  // Bind stars
+  document.querySelectorAll('#evalCriteria .star').forEach(s => {
+    s.addEventListener('click', () => {
+      const parent = s.closest('.eval-rating');
+      const idx = parseInt(parent.dataset.idx);
+      const val = parseInt(s.dataset.val);
+      if (!state._tempEval) state._tempEval = { ratings: {...existing.ratings}, note: existing.note };
+      state._tempEval.ratings[idx] = val;
+      // Update visual
+      parent.querySelectorAll('.star').forEach(st => {
+        st.classList.toggle('on', parseInt(st.dataset.val) <= val);
+      });
+      updateEvalScore();
+    });
+  });
+  state._tempEval = { ratings: {...existing.ratings}, note: existing.note };
+  state._tempEvalCaseId = c.id;
+  state._tempEvalJournee = c.journee;
+  document.getElementById('evalModal').classList.add('open');
+}
+function updateEvalScore() {
+  if (!state._tempEval) return;
+  const total = Object.values(state._tempEval.ratings).reduce((a, b) => a + (b || 0), 0);
+  document.getElementById('evalScore').textContent = total;
+}
+function closeEvalModal() {
+  document.getElementById('evalModal').classList.remove('open');
+  state._tempEval = null;
+}
+function saveEval() {
+  if (!state._tempEvalCaseId) return;
+  const note = document.getElementById('evalNote').value;
+  const ratings = state._tempEval.ratings;
+  const score = Object.values(ratings).reduce((a, b) => a + (b || 0), 0);
+  state.evaluations[state._tempEvalCaseId] = { ratings, note, score, date: new Date().toISOString() };
+  // Sync to caseData
+  if (state.caseData[state._tempEvalCaseId]) {
+    state.caseData[state._tempEvalCaseId].evalScore = score;
+  }
+  saveState();
+  closeEvalModal();
+  renderCaseDetail();
+}
+
+// ============= EXPORT PDF =============
+function exportCasePdf(c, data) {
+  const w = window.open('', '_blank');
+  const SOLUTIONS_LABELS_LOCAL = SOLUTIONS_LABELS;
+  const ISSUE_LABELS = {
+    accord_signe: '✓ Accord signé / mail récap envoyé',
+    accord_oral: '~ Accord oral à confirmer',
+    rappel_planifie: '↻ Rappel planifié',
+    orientation_aides: '↗ Orientation aides sociales',
+    orientation_bdf: '↗ Orientation Banque de France',
+    orientation_juridique: '↗ Service juridique (procédure collective)',
+    contentieux: '⚠ Transmission contentieux',
+    echec: '✕ Échec — pas d\'accord',
+  };
+  const ev = state.evaluations[c.id];
+  const log = state.timer.log[c.id] || [];
+  const solList = (data.solutions || []).map(s => SOLUTIONS_LABELS_LOCAL[s]).filter(Boolean);
+  const fiche = Object.entries(c.fiche).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+  const creances = c.creances.map(cr => `<tr><td>${cr.type}</td><td style="text-align:right">${formatEur(cr.montant)}</td></tr>`).join('');
+  const evalCriteria = EVAL_CRITERIA[c.journee] || [];
+
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dossier ${c.titre}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Nunito', sans-serif; padding: 40px 50px; color: #2c2c2c; line-height: 1.5; max-width: 780px; margin: auto; }
+    h1, h2, h3 { font-family: 'Fraunces', serif; color: #0d2b56; }
+    h1 { border-bottom: 3px solid #c8a96b; padding-bottom: 8px; margin-bottom: 6px; }
+    .subtitle { color: #c8a96b; font-style: italic; margin-bottom: 24px; }
+    .header-strip { background: linear-gradient(135deg, #0d2b56, #0f4c81); color: white; padding: 14px 20px; margin: -40px -50px 24px; }
+    .header-strip h1 { color: white; border: none; padding: 0; margin: 0; }
+    .header-strip .sub { color: #e0c894; font-size: 12px; font-style: italic; }
+    .watermark { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 80px; color: rgba(192,57,43,0.06); font-weight: 800; pointer-events: none; }
+    h2 { font-size: 16px; margin-top: 24px; padding-left: 10px; border-left: 3px solid #c8a96b; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+    th { background: #e8f1fc; color: #0d2b56; text-align: left; padding: 8px 12px; font-weight: 700; }
+    td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+    .agreement { background: #d4efe0; padding: 14px 16px; border-radius: 8px; border-left: 4px solid #1e8449; margin: 12px 0; }
+    .notes { background: #fafbfc; padding: 14px; border-radius: 8px; border: 1px solid #eee; white-space: pre-wrap; font-size: 13px; }
+    .stamp { background: #c0392b; color: white; padding: 4px 12px; border-radius: 16px; display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .meta { font-size: 12px; color: #888; }
+    .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 10px; color: #888; text-align: center; }
+    @media print { .no-print { display: none; } }
+    .no-print { text-align: right; margin-bottom: 12px; }
+    .no-print button { padding: 10px 20px; background: #0d2b56; color: white; border: none; border-radius: 6px; cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 600; }
+  </style></head><body>
+  <div class="watermark">DOCUMENT FICTIF</div>
+  <div class="no-print"><button onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button></div>
+  <div class="header-strip">
+    <h1>Dossier de recouvrement</h1>
+    <div class="sub">TMK Recouvrement · CRM Conseiller</div>
+  </div>
+
+  <h1>${c.titre}</h1>
+  <p class="subtitle">${c.contact.nom}${c.contact.role ? ' · ' + c.contact.role : ''}${c.contact.societe ? ' · ' + c.contact.societe : ''}</p>
+  <p class="meta">${c.journeeLabel} · ${c.typeLabel} · ${c.sujet} · Difficulté ${c.difficulte}/5</p>
+  <p class="meta">Conseiller : <strong>${escapeHtml(state.agentName || '—')}</strong> · Édité le ${new Date().toLocaleString('fr-FR')}</p>
+
+  <h2>Informations client</h2>
+  <table>${fiche}</table>
+
+  <h2>Créances</h2>
+  <table>
+    <thead><tr><th>Type</th><th style="text-align:right">Montant</th></tr></thead>
+    <tbody>${creances}<tr><th>TOTAL</th><th style="text-align:right">${formatEur(c.montantTotal)}</th></tr></tbody>
+  </table>
+
+  <h2>Historique du dossier</h2>
+  <ul>${c.historique.map(h => `<li><strong>${h.date}</strong> — ${h.evt}</li>`).join('')}</ul>
+
+  <h2>Notes d'appel</h2>
+  <div class="notes">${escapeHtml(data.notes || '— Aucune note saisie —')}</div>
+
+  ${log.length ? `<h2>Sessions d'appel chronométrées</h2>
+  <ul>${log.map(l => `<li>${l.date} — ${l.duration}</li>`).join('')}</ul>` : ''}
+
+  <h2>Accord négocié</h2>
+  <div class="agreement">
+    <p><strong>Solutions retenues :</strong> ${solList.length ? solList.join(', ') : '— aucune —'}</p>
+    ${data.montantNegocie ? `<p><strong>Montant négocié :</strong> ${data.montantNegocie}</p>` : ''}
+    ${data.premierVersement ? `<p><strong>1er versement :</strong> ${data.premierVersement}</p>` : ''}
+    ${data.dateRappel ? `<p><strong>Date de rappel :</strong> ${data.dateRappel}</p>` : ''}
+    <p><strong>Issue :</strong> ${ISSUE_LABELS[data.issue] || '—'}</p>
+  </div>
+
+  ${ev ? `<h2>Évaluation formateur</h2>
+    <p><strong>Score :</strong> ${ev.score} / ${evalCriteria.length * 4}</p>
+    <table>
+      ${evalCriteria.map((crit, i) => `<tr><td>${crit}</td><td style="text-align:right">${(ev.ratings[i] || 0)}/4</td></tr>`).join('')}
+    </table>
+    ${ev.note ? `<p><strong>Note :</strong><br>${escapeHtml(ev.note)}</p>` : ''}
+  ` : ''}
+
+  <div class="footer">
+    TMK Performances · 16 allée du château blanc · 59790 Wasquehal · R.C.S. Lille Métropole n° 498 419 241<br>
+    <span class="stamp">Document fictif · Usage pédagogique uniquement</span>
+  </div>
+  </body></html>`);
+  w.document.close();
+}
+
+// ============= UTILS =============
+function formatEur(n) {
+  if (typeof n !== 'number') n = parseFloat(n) || 0;
+  return n.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €';
+}
+function escapeHtml(s) {
+  if (typeof s !== 'string') return '';
+  return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// ============= EVENT BINDINGS =============
+function init() {
+  loadState();
+  document.getElementById('agentName').textContent = state.agentName || '— non défini —';
+
+  // Sidebar / list
+  renderSidebar();
+  renderCaseList();
+  renderCaseDetail();
+
+  // Topbar buttons
+  document.getElementById('btnAgentName').addEventListener('click', () => {
+    document.getElementById('nameInput').value = state.agentName || '';
+    document.getElementById('nameModal').classList.add('open');
+    document.getElementById('nameInput').focus();
+  });
+  document.getElementById('nameSave').addEventListener('click', () => {
+    state.agentName = document.getElementById('nameInput').value.trim();
+    document.getElementById('agentName').textContent = state.agentName || '— non défini —';
+    document.getElementById('nameModal').classList.remove('open');
+    saveState();
+  });
+  document.getElementById('nameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('nameSave').click();
+  });
+
+  document.getElementById('btnTrainerMode').addEventListener('click', () => {
+    state.trainerMode = !state.trainerMode;
+    const btn = document.getElementById('btnTrainerMode');
+    btn.classList.toggle('active', state.trainerMode);
+    btn.textContent = state.trainerMode ? '✓ Mode formateur actif' : 'Mode formateur';
+    renderCaseDetail();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (confirm('Effacer toutes les notes, évaluations et progressions ? Cette action est définitive.')) {
+      state.caseData = {};
+      state.evaluations = {};
+      state.timer.log = {};
+      saveState();
+      renderSidebar();
+      renderCaseList();
+      renderCaseDetail();
+    }
+  });
+
+  // Timer
+  document.getElementById('timerStart').addEventListener('click', () => {
+    if (!state.timer.running) startTimer();
+    else pauseTimer();
+  });
+  document.getElementById('timerStop').addEventListener('click', stopTimer);
+
+  // Eval modal
+  document.getElementById('evalClose').addEventListener('click', closeEvalModal);
+  document.getElementById('evalCancel').addEventListener('click', closeEvalModal);
+  document.getElementById('evalSave').addEventListener('click', saveEval);
+  document.getElementById('evalModal').addEventListener('click', e => {
+    if (e.target.id === 'evalModal') closeEvalModal();
+  });
+
+  // Auto-select J1
+  state.selectedJournee = 1;
+  renderSidebar();
+  renderCaseList();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
